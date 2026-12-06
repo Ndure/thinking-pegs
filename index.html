@@ -18,7 +18,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
 [hidden]{display:none!important}
-.c-red{--c:#E0513F}.c-blue{--c:#3478E5}.c-yellow{--c:#F4BE1A}.c-green{--c:#33A862}.c-purple{--c:#9259DB}.c-orange{--c:#F28A2E}
+.c-red{--c:#E0513F}.c-blue{--c:#3478E5}.c-yellow{--c:#F4BE1A}.c-green{--c:#33A862}.c-purple{--c:#9259DB}.c-orange{--c:#F28A2E}.c-teal{--c:#1FB5BE}.c-pink{--c:#E46AA8}
 .h{display:block;aspect-ratio:1;border-radius:50%;background:var(--hole);box-shadow:inset 0 2px 3px rgba(0,0,0,.5);border:0;padding:0}
 .peg{border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),transparent 42%),var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -76,6 +76,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     <button class="tile" type="button" data-mode="mirror">
       <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M40 2v36" stroke="#48625F" stroke-width="2" stroke-dasharray="4 3"/><circle cx="12" cy="10" r="5" fill="#F4BE1A"/><circle cx="26" cy="22" r="5" fill="#3478E5"/><circle cx="12" cy="32" r="5" fill="#F4BE1A"/><circle cx="68" cy="10" r="5" fill="#F4BE1A"/><circle cx="54" cy="22" r="5" fill="#3478E5"/><circle cx="68" cy="32" r="5" fill="none" stroke="#48625F" stroke-width="2" stroke-dasharray="3 3"/></svg>
       <b><i class="peg c-yellow"></i>Peg mirror</b></button>
+    <button class="tile" type="button" data-mode="memory">
+      <svg viewBox="0 0 80 40" aria-hidden="true"><rect x="18" y="2" width="44" height="36" rx="6" fill="#24484E"/><circle cx="29" cy="13" r="5" fill="#E46AA8"/><circle cx="40" cy="13" r="4.5" fill="#15323A"/><circle cx="51" cy="13" r="4.5" fill="#15323A"/><circle cx="29" cy="27" r="4.5" fill="#15323A"/><circle cx="40" cy="27" r="4.5" fill="#15323A"/><circle cx="51" cy="27" r="5" fill="#E46AA8"/></svg>
+      <b><i class="peg c-pink"></i>Remember</b></button>
+    <button class="tile" type="button" data-mode="switch">
+      <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M5 27l9-13" stroke="#E0513F" stroke-width="7" stroke-linecap="round"/><path d="M19 27l9-13" stroke="#3478E5" stroke-width="7" stroke-linecap="round"/><path d="M35 16h10m-3-3l3 3-3 3M45 26H35m3-3l-3 3 3 3" fill="none" stroke="#48625F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="57" cy="20" r="6" fill="none" stroke="#17302F" stroke-width="2.5"/><rect x="66" y="14" width="11" height="11" fill="none" stroke="#17302F" stroke-width="2.5"/></svg>
+      <b><i class="peg c-teal"></i>Switch</b></button>
   </div>
 
   <div class="boardwrap">
@@ -132,6 +138,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .tool{min-height:52px;padding:10px 18px;border:2px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700}
 #status{min-height:1.6em;margin:12px 0 4px;text-align:center;font-weight:700}
 #status.cheer{color:var(--good);font:800 1.5rem/1.1 var(--display);animation:hop .5s ease-out}
+#why{min-height:1.4em;margin:0 0 8px;text-align:center;color:var(--muted)}
+.turn{width:max-content;margin:10px auto -4px;padding:4px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font:600 1rem/1.3 var(--display)}
+.turn.partner{background:var(--surface);color:var(--ink)}
+.seq .gap{margin-left:12px}
+.matrix .lit{box-shadow:0 0 0 4px var(--accent)}
+.cue{display:flex;align-items:center;gap:10px;padding:6px 16px;border-radius:999px;background:var(--surface);font:800 1.25rem/1 var(--display)}
+.cue svg{width:62px;height:auto}
+.boxes.one .box{grid-template-columns:minmax(0,1fr);min-height:0}
+.boxes.one .box .cell{max-width:84px}
+.half.solo{max-width:250px}
+.choices.tools .big{max-width:260px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .after{display:flex;justify-content:center;min-height:84px}
 .after .big{max-width:320px}
@@ -145,10 +162,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     <div id="roundPegs" class="round" role="img" aria-label="Puzzles in this round"></div>
     <button id="btnSpeak" class="icon" type="button" aria-label="Read the question aloud" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
+  <p id="turn" class="turn" hidden></p>
   <h2 id="prompt" tabindex="-1"></h2>
   <div id="stage" class="stage"></div>
   <div id="choices" class="choices"></div>
   <p id="status" aria-live="polite"></p>
+  <p id="why" aria-live="polite"></p>
   <div class="after"><button id="btnNext" class="big" type="button" hidden>Next</button></div>
 </section>
 
@@ -175,13 +194,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .panel{max-width:600px;margin:0 auto;padding:18px;border-radius:20px;background:var(--surface);font-size:16px}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .panel h3{margin:20px 0 8px;font-size:1.15rem}
-.panel p{max-width:65ch}
+.panel p,.panel li{max-width:65ch}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:4px 0}
 .row{display:flex;align-items:center;gap:10px;min-height:44px}
 .row input[type=checkbox]{width:22px;height:22px}
 .row select,#skillTable select{font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff}
 .tablewrap{overflow-x:auto}
-#skillTable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-#skillTable th,#skillTable td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+#skillTable,#dayTable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#dayTable th,#dayTable td,#skillTable th,#skillTable td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 #sumText{display:block;width:100%;margin:6px 0 8px;padding:10px;border:2px solid var(--line);border-radius:10px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#fff;color:var(--ink)}
 .fine{color:var(--muted);font-size:.9rem}
 .danger{border-color:#A83426;color:#A83426}
@@ -189,12 +210,28 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div id="grown" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="grownTitle">
   <div class="panel">
     <div class="panel-head"><h2 id="grownTitle">For grown-ups</h2><button id="btnClose" class="tool" type="button">Close</button></div>
-    <p>Each solved puzzle wins one peg. A game moves up a level after three first-try answers in a row and eases down after two puzzles in a row that needed help. There are no timers and no penalties. After two misses the right answer glows. A right answer sets off a short burst of pegs, about one second, with no flashing. Untick Movement and celebrations to switch it off.</p>
+    <p>Each solved puzzle wins one peg. A game moves up a level after three first-try answers in a row (four where there are only two choices) and eases down after two puzzles in a row that needed help. There are no timers and no penalties.</p>
+    <h3>How the game teaches</h3>
+    <ul>
+      <li>The first miss gives a clue about where to look. The second miss makes the right answer glow.</li>
+      <li>Every solved puzzle shows the reason in one line under the praise.</li>
+      <li>A puzzle type that needed help comes back a little later, and again in the next round.</li>
+      <li>Remember trains working memory. Switch trains changing rules without getting stuck.</li>
+    </ul>
+    <h3>How to help your child get more from it</h3>
+    <ul>
+      <li>Ten minutes on most days beats one long session.</li>
+      <li>Sit alongside when you can and ask, "How did you know?" Putting the reason into words builds more understanding than a right answer alone.</li>
+      <li>Wait before helping. A short struggle is where the learning happens.</li>
+      <li>If your child does not read yet, turn on Read each question aloud. The game then speaks the clue and the reason.</li>
+      <li>Try Take turns: you and your child solve alternate puzzles. Your turns do not change the levels.</li>
+    </ul>
     <h3>Settings</h3>
     <label class="row"><input type="checkbox" id="setSound"> Sound effects</label>
     <label class="row"><input type="checkbox" id="setRead"> Read each question aloud</label>
     <label class="row"><input type="checkbox" id="setMotion"> Movement and celebrations</label>
     <label class="row"><input type="checkbox" id="setAuto"> Adjust levels automatically</label>
+    <label class="row"><input type="checkbox" id="setTurns"> Take turns with a partner</label>
     <label class="row">Puzzles per round <select id="setLen"><option>5</option><option>8</option><option>12</option></select></label>
     <label class="row">Answer choices <select id="setOpt"><option>3</option><option>4</option></select></label>
     <h3>Games and progress</h3>
@@ -202,8 +239,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       <thead><tr><th scope="col">Game</th><th scope="col">On</th><th scope="col">Level</th><th scope="col">Solved</th><th scope="col">First try</th></tr></thead>
       <tbody></tbody>
     </table></div>
+    <h3>Recent days</h3>
+    <div class="tablewrap"><table id="dayTable">
+      <thead><tr><th scope="col">Day</th><th scope="col">Puzzles</th><th scope="col">First try</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
     <h3><label for="sumText">Summary to share</label></h3>
-    <textarea id="sumText" readonly rows="8"></textarea>
+    <textarea id="sumText" readonly rows="12"></textarea>
     <div class="row"><button id="btnCopy" class="tool" type="button">Copy summary</button><span id="copyMsg" aria-live="polite"></span></div>
     <h3>Reset</h3>
     <div class="row"><button id="btnReset" class="tool danger" type="button">Erase all progress</button>
@@ -228,6 +270,14 @@ const rep=(t,n)=>Array.from({length:n},()=>({...t}));
 const keyT=t=>t.shape+'/'+t.color+'/'+t.size;
 const keyC=c=>c.map(keyT).join('+');
 const same=(a,b)=>keyC(a)===keyC(b);
+
+const NAME={hex:'hexagon'},SIZEWORD={s:'small ',m:'',l:'big '};
+const nm=s=>NAME[s]||s;
+function describe(c){
+  const one=t=>SIZEWORD[t.size]+t.color+' '+nm(t.shape);
+  if(c.every(t=>keyT(t)===keyT(c[0])))return(c.length>1?c.length+' ':'')+one(c[0])+(c.length>1?'s':'');
+  return c.map(one).join(' and ');
+}
 
 // A cell is an array of tokens. Change one attribute to make a near-miss distractor.
 function vary(c,attrs){
@@ -262,116 +312,143 @@ function consistent(seq){
   return['shape','color','size'].every(a=>periodic(seq.map(c=>c[0][a]),mp));
 }
 
+// Every puzzle carries a clue (said after the first miss) and a why (the rule, shown once it is solved).
 function genNext(L,n){
   const [c1,c2,c3]=shuffle(COLORS),[s1,s2,s3]=shuffle(SHAPES);
   const cyc=(u,len)=>Array.from({length:len},(_,i)=>u[i%u.length].map(t=>({...t})));
-  const two=()=>Array.from({length:7},(_,i)=>[T([s1,s2,s3][i%3],[c1,c2][i%2])]);
-  const count=(from,step,len)=>Array.from({length:len},(_,i)=>rep(T(s1,c1),from+step*i));
-  let seq,attrs=['color','shape'],isCount=false;
+  let seq,attrs=['color','shape'],kind='cycle',period=0,clue='Look for the part that repeats.',why;
+  const useCyc=(u,len)=>{seq=cyc(u,len);period=u.length;why='It repeats: '+u.map(describe).join(', ')+'.';};
+  const useTwo=()=>{
+    seq=Array.from({length:7},(_,i)=>[T([s1,s2,s3][i%3],[c1,c2][i%2])]);kind='two';
+    clue='Look at the colours first. Then look at the shapes.';
+    why='Colours take turns: '+c1+', '+c2+'. Shapes take turns: '+[s1,s2,s3].map(nm).join(', ')+'.';
+  };
+  const useCount=(from,step,len)=>{
+    seq=Array.from({length:len},(_,i)=>rep(T(s1,c1),from+step*i));kind='count';attrs=['count'];
+    clue='Count the shapes in each box.';why=step>0?'Each step adds one more.':'Each step takes one away.';
+  };
   const v=ri(2);
-  if(L<=1)seq=cyc([[T(s1,c1)],[T(s1,c2)]],5+ri(2));
-  else if(L===2)seq=v?cyc([[T(s1,c1)],[T(s2,c1)]],5+ri(2)):cyc(ri(2)?[[T(s1,c1)],[T(s1,c2)],[T(s1,c2)]]:[[T(s1,c1)],[T(s1,c1)],[T(s1,c2)]],7);
-  else if(L===3)seq=v?cyc([[T(s1,c1)],[T(s2,c2)],[T(s3,c3)]],7):cyc([[T(s1,c1)],[T(s2,c2)],[T(s2,c2)]],7);
-  else if(L===4){if(v){seq=cyc([[T(s1,c1,'s')],[T(s1,c1,'m')],[T(s1,c1,'l')]],7);attrs=['color'];}else{seq=count(1,1,4+ri(2));isCount=true;}}
-  else if(L===5){if(v)seq=two();else{seq=count(4+ri(2),-1,4);isCount=true;}}
-  else{const r=ri(3);if(r===0)seq=cyc([[T(s1,c1)],[T(s2,c2)],[T(s3,c3)]],7);else if(r===1)seq=two();else{seq=count(1,1,5);isCount=true;}}
+  if(L<=1)useCyc([[T(s1,c1)],[T(s1,c2)]],5+ri(2));
+  else if(L===2){if(v)useCyc([[T(s1,c1)],[T(s2,c1)]],5+ri(2));else useCyc(ri(2)?[[T(s1,c1)],[T(s1,c2)],[T(s1,c2)]]:[[T(s1,c1)],[T(s1,c1)],[T(s1,c2)]],7);}
+  else if(L===3)useCyc(v?[[T(s1,c1)],[T(s2,c2)],[T(s3,c3)]]:[[T(s1,c1)],[T(s2,c2)],[T(s2,c2)]],7);
+  else if(L===4){
+    if(v){useCyc([[T(s1,c1,'s')],[T(s1,c1,'m')],[T(s1,c1,'l')]],7);kind='size';attrs=['color'];clue='Look at the sizes.';why='It goes small, middle, big, then starts again.';}
+    else useCount(1,1,4+ri(2));
+  }
+  else if(L===5){if(v)useTwo();else useCount(4+ri(2),-1,4);}
+  else{const r=ri(3);if(r===0)useCyc([[T(s1,c1)],[T(s2,c2)],[T(s3,c3)]],7);else if(r===1)useTwo();else useCount(1,1,5);}
   const hole=L>=6?1+ri(seq.length-2):seq.length-1,correct=seq[hole];
   const fits=d=>!consistent(seq.map((c,i)=>i===hole?d:c));
-  let cands;
-  if(isCount){attrs=['count'];cands=[1,-1,2,-2,3,-3,4,-4,5,-5].map(d=>correct.length+d).filter(k=>k>=1&&k<=6).map(k=>rep(correct[0],k));}
-  else cands=shuffle(seq.filter((c,i)=>i!==hole));
-  return{mode:'next',seq,hole,...buildOptions(correct,cands,n,attrs,fits)};
+  const cands=kind==='count'?[1,-1,2,-2,3,-3,4,-4,5,-5].map(d=>correct.length+d).filter(k=>k>=1&&k<=6).map(k=>rep(correct[0],k)):shuffle(seq.filter((c,i)=>i!==hole));
+  return{mode:'next',kind,seq,hole,period,clue,why,...buildOptions(correct,cands,n,attrs,fits)};
 }
 
 function genOdd(L){
-  const cs=shuffle(COLORS),ss=shuffle(SHAPES),n=L>=5?5:4,items=[];let odd;
+  const cs=shuffle(COLORS),ss=shuffle(SHAPES),n=L>=5?5:4,items=[];let odd,kind,clue,why;
   const fill=f=>{for(let i=0;i<n-1;i++)items.push(f(i));};
-  if(L<=1){fill(()=>[T(ss[0],cs[0])]);odd=[T(ss[0],cs[1])];}
+  const tell=(attr,a,b)=>{
+    kind=attr;
+    if(attr==='color'){clue='Look at the colours.';why='The others are all '+a+'. This one is '+b+'.';}
+    else if(attr==='shape'){clue='Look at the shapes.';why='The others are all '+nm(a)+'s. This one is a '+nm(b)+'.';}
+    else if(attr==='size'){clue='Look at the sizes.';why='The others are all '+a+'. This one is '+b+'.';}
+    else if(attr==='count'){clue='Count the shapes in each box.';why='The others all have '+a+'. This one has '+b+'.';}
+    else{clue='Look at each pair. Do the two shapes match?';why=a?'The others are pairs that do not match. This pair matches.':'The others are pairs that match. This pair does not match.';}
+  };
+  if(L<=1){fill(()=>[T(ss[0],cs[0])]);odd=[T(ss[0],cs[1])];tell('color',cs[0],cs[1]);}
   else if(L===2){
-    if(ri(2)){fill(()=>[T(ss[0],cs[0])]);odd=[T(ss[1],cs[0])];}
-    else{const big=ri(2);fill(()=>[T(ss[0],cs[0],big?'l':'s')]);odd=[T(ss[0],cs[0],big?'s':'l')];}
+    if(ri(2)){fill(()=>[T(ss[0],cs[0])]);odd=[T(ss[1],cs[0])];tell('shape',ss[0],ss[1]);}
+    else{const big=ri(2);fill(()=>[T(ss[0],cs[0],big?'l':'s')]);odd=[T(ss[0],cs[0],big?'s':'l')];tell('size',big?'big':'small',big?'small':'big');}
   }
-  else if(L===3){fill(i=>[T(ss[0],cs[i])]);odd=[T(ss[1],cs[n-1])];}
+  else if(L===3){fill(i=>[T(ss[0],cs[i])]);odd=[T(ss[1],cs[n-1])];tell('shape',ss[0],ss[1]);}
   else if(L===4){
-    if(ri(2)){fill(i=>[T(ss[i],cs[0])]);odd=[T(ss[n-1],cs[1])];}
-    else{const big=ri(2);fill(i=>[T(ss[i],cs[i],big?'l':'s')]);odd=[T(ss[n-1],cs[n-1],big?'s':'l')];}
+    if(ri(2)){fill(i=>[T(ss[i],cs[0])]);odd=[T(ss[n-1],cs[1])];tell('color',cs[0],cs[1]);}
+    else{const big=ri(2);fill(i=>[T(ss[i],cs[i],big?'l':'s')]);odd=[T(ss[n-1],cs[n-1],big?'s':'l')];tell('size',big?'big':'small',big?'small':'big');}
   }
-  else if(L===5){const k=2+ri(2),ko=k+(ri(2)?1:-1);fill(i=>rep(T(ss[i%3],cs[i]),k));odd=rep(T(ss[(n-1)%3],cs[n-1]),ko);}
+  else if(L===5){const k=2+ri(2),ko=k+(ri(2)?1:-1);fill(i=>rep(T(ss[i%3],cs[i]),k));odd=rep(T(ss[(n-1)%3],cs[n-1]),ko);tell('count',k,ko);}
   else{
     const inv=ri(2),pair=i=>[T(ss[i],cs[i]),T(ss[(i+1)%6],cs[(i+2)%6])],twin=i=>rep(T(ss[i],cs[i]),2);
-    fill(i=>inv?pair(i):twin(i));odd=inv?twin(n-1):pair(n-1);
+    fill(i=>inv?pair(i):twin(i));odd=inv?twin(n-1):pair(n-1);tell('pair',inv);
   }
   const options=shuffle([...items,odd]);
-  return{mode:'odd',options,answer:options.indexOf(odd)};
+  return{mode:'odd',kind,clue,why,options,answer:options.indexOf(odd)};
 }
 
 function genGrid(L,n){
   const cs=shuffle(COLORS),ss=shuffle(SHAPES),cells=[];let rows=3,cols=3,attrs=['color','shape'];
+  const P={shape:'one shape',color:'one colour',size:'one size',count:'the same number'};
+  let kind='table',clue='Look along the row. Then look down the column.',why;
+  const rc=(a,b)=>{why='Each row has '+P[a]+'. Each column has '+P[b]+'.';};
   const fill=f=>{for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push(f(r,c));};
-  if(L<=1){rows=cols=2;fill(r=>[T(ss[r],cs[r])]);}
-  else if(L===2){rows=cols=2;fill((r,c)=>[T(ss[r],cs[c])]);}
-  else if(L===3)fill((r,c)=>[T(ss[r],cs[c])]);
-  else if(L===4){if(ri(2))fill((r,c)=>[T(ss[c],cs[r])]);else{fill((r,c)=>rep(T(ss[0],cs[r]),c+1));attrs=['color','count'];}}
+  if(L<=1){rows=cols=2;fill(r=>[T(ss[r],cs[r])]);kind='rows';clue='Look along each row.';why='Each row has two the same.';}
+  else if(L===2){rows=cols=2;fill((r,c)=>[T(ss[r],cs[c])]);rc('shape','color');}
+  else if(L===3){fill((r,c)=>[T(ss[r],cs[c])]);rc('shape','color');}
+  else if(L===4){
+    if(ri(2)){fill((r,c)=>[T(ss[c],cs[r])]);rc('color','shape');}
+    else{fill((r,c)=>rep(T(ss[0],cs[r]),c+1));attrs=['color','count'];kind='count';rc('color','count');}
+  }
   else if(L===5){
-    if(ri(2)){fill((r,c)=>[T(ss[r],cs[0],SIZES[c])]);attrs=['shape','size'];}
-    else{fill((r,c)=>rep(T(ss[c],cs[c]),r+1));attrs=['count','shape'];}
+    if(ri(2)){fill((r,c)=>[T(ss[r],cs[0],SIZES[c])]);attrs=['shape','size'];kind='size';rc('shape','size');}
+    else{fill((r,c)=>rep(T(ss[c],cs[c]),r+1));attrs=['count','shape'];kind='count';rc('count','shape');}
   }
   else{
-    const byColor=ri(2),base=[[0,1,2],[1,2,0],[2,0,1]],ro=shuffle([0,1,2]),co=shuffle([0,1,2]);
+    const byColor=ri(2),base=[[0,1,2],[1,2,0],[2,0,1]],ro=shuffle([0,1,2]),co=shuffle([0,1,2]),w=byColor?'colour':'shape';
     fill((r,c)=>{const v=base[ro[r]][co[c]];return[byColor?T(ss[0],cs[v]):T(ss[v],cs[0])];});
-    attrs=[byColor?'color':'shape'];
+    attrs=[byColor?'color':'shape'];kind='latin';
+    clue='Each row needs every '+w+' once. So does each column.';why='Every row and every column has each '+w+' once.';
   }
   const hole=L>=4?ri(rows*cols):rows*cols-1,r0=Math.floor(hole/cols),c0=hole%cols;
   const cands=shuffle(cells.filter((x,i)=>i!==hole&&(Math.floor(i/cols)===r0||i%cols===c0)));
-  return{mode:'grid',rows,cols,cells,hole,...buildOptions(cells[hole],cands,n,attrs)};
+  return{mode:'grid',kind,rows,cols,cells,hole,clue,why,...buildOptions(cells[hole],cands,n,attrs)};
 }
 
 function genSame(L,n){
-  const cs=shuffle(COLORS),ss=shuffle(SHAPES);let a,b,c,d,cands,attrs=['color','shape'],byCount=false;
+  const cs=shuffle(COLORS),ss=shuffle(SHAPES);let a,b,c,d,cands,attrs=['color','shape'],byCount=false,kind,why;
   if(L<=1){
-    const up=ri(2),x=up?'s':'l',y=up?'l':'s';
+    const up=ri(2),x=up?'s':'l',y=up?'l':'s';kind='size';
     a=[T(ss[0],cs[0],x)];b=[T(ss[0],cs[0],y)];c=[T(ss[1],cs[1],x)];d=[T(ss[1],cs[1],y)];
-    cands=[c,[T(ss[0],cs[1],y)],[T(ss[1],cs[0],y)]];
+    cands=[c,[T(ss[0],cs[1],y)],[T(ss[1],cs[0],y)]];why='It gets '+(up?'bigger':'smaller')+'. Nothing else changes.';
   }
-  else if(L===2){a=[T(ss[0],cs[0])];b=[T(ss[0],cs[1])];c=[T(ss[1],cs[0])];d=[T(ss[1],cs[1])];cands=[c,[T(ss[1],cs[2])],[T(ss[2],cs[1])]];}
-  else if(L===3){a=[T(ss[0],cs[0])];b=[T(ss[1],cs[0])];c=[T(ss[0],cs[1])];d=[T(ss[1],cs[1])];cands=[c,[T(ss[2],cs[1])],[T(ss[1],cs[2])]];}
+  else if(L===2){kind='color';a=[T(ss[0],cs[0])];b=[T(ss[0],cs[1])];c=[T(ss[1],cs[0])];d=[T(ss[1],cs[1])];cands=[c,[T(ss[1],cs[2])],[T(ss[2],cs[1])]];why='The colour changes to '+cs[1]+'. The shape stays the same.';}
+  else if(L===3){kind='shape';a=[T(ss[0],cs[0])];b=[T(ss[1],cs[0])];c=[T(ss[0],cs[1])];d=[T(ss[1],cs[1])];cands=[c,[T(ss[2],cs[1])],[T(ss[1],cs[2])]];why='The shape changes to a '+nm(ss[1])+'. The colour stays the same.';}
   else if(L===4){
-    const t1=T(ss[0],cs[0]),t2=T(ss[1],cs[1]);byCount=true;attrs=['count'];
-    if(ri(2)){const k=pick([1,3]);a=rep(t1,2);b=rep(t1,3);c=rep(t2,k);d=rep(t2,k+1);cands=[c,rep(t2,k+2),rep(t1,k+1),rep(t2,k+3)];}
-    else{const k=pick([2,4]);a=rep(t1,3);b=rep(t1,2);c=rep(t2,k);d=rep(t2,k-1);cands=[c,rep(t2,k+1),rep(t1,k-1),rep(t2,k+2)];}
+    const t1=T(ss[0],cs[0]),t2=T(ss[1],cs[1]);byCount=true;attrs=['count'];kind='count';
+    if(ri(2)){const k=pick([1,3]);a=rep(t1,2);b=rep(t1,3);c=rep(t2,k);d=rep(t2,k+1);cands=[c,rep(t2,k+2),rep(t1,k+1),rep(t2,k+3)];why='One more is added.';}
+    else{const k=pick([2,4]);a=rep(t1,3);b=rep(t1,2);c=rep(t2,k);d=rep(t2,k-1);cands=[c,rep(t2,k+1),rep(t1,k-1),rep(t2,k+2)];why='One is taken away.';}
   }
   else if(L===5){
-    a=[T(ss[0],cs[0],'s')];b=[T(ss[0],cs[1],'l')];c=[T(ss[1],cs[0],'s')];d=[T(ss[1],cs[1],'l')];
-    cands=[[T(ss[1],cs[1],'s')],[T(ss[1],cs[0],'l')],c];
+    kind='two';a=[T(ss[0],cs[0],'s')];b=[T(ss[0],cs[1],'l')];c=[T(ss[1],cs[0],'s')];d=[T(ss[1],cs[1],'l')];
+    cands=[[T(ss[1],cs[1],'s')],[T(ss[1],cs[0],'l')],c];why='It gets big and the colour changes to '+cs[1]+'.';
   }
   else{
-    const k=pick([1,3]);byCount=true;attrs=['count','color'];
-    if(ri(2)){a=rep(T(ss[0],cs[0]),2);b=rep(T(ss[0],cs[1]),3);c=rep(T(ss[1],cs[0]),k);d=rep(T(ss[1],cs[1]),k+1);cands=[rep(T(ss[1],cs[1]),k),rep(T(ss[1],cs[0]),k+1),c,rep(T(ss[1],cs[1]),k+2)];}
-    else{a=rep(T(ss[0],cs[0]),2);b=rep(T(ss[1],cs[0]),3);c=rep(T(ss[0],cs[1]),k);d=rep(T(ss[1],cs[1]),k+1);cands=[rep(T(ss[1],cs[1]),k),rep(T(ss[0],cs[1]),k+1),c,rep(T(ss[1],cs[1]),k+2)];}
+    const k=pick([1,3]);byCount=true;attrs=['count','color'];kind='countplus';
+    if(ri(2)){a=rep(T(ss[0],cs[0]),2);b=rep(T(ss[0],cs[1]),3);c=rep(T(ss[1],cs[0]),k);d=rep(T(ss[1],cs[1]),k+1);cands=[rep(T(ss[1],cs[1]),k),rep(T(ss[1],cs[0]),k+1),c,rep(T(ss[1],cs[1]),k+2)];why='One more is added and the colour changes to '+cs[1]+'.';}
+    else{a=rep(T(ss[0],cs[0]),2);b=rep(T(ss[1],cs[0]),3);c=rep(T(ss[0],cs[1]),k);d=rep(T(ss[1],cs[1]),k+1);cands=[rep(T(ss[1],cs[1]),k),rep(T(ss[0],cs[1]),k+1),c,rep(T(ss[1],cs[1]),k+2)];why='One more is added and the shape changes to a '+nm(ss[1])+'.';}
   }
   // Leave out any choice a child could defend with a different rule: a copy of the first answer, or the same final count.
   const ok=x=>!same(x,b)&&!(byCount&&x.length===b.length);
-  return{mode:'same',a,b,c,...buildOptions(d,cands,n,attrs,ok)};
+  return{mode:'same',kind,a,b,c,clue:'Look at the top two. What changed?',why,...buildOptions(d,cands,n,attrs,ok)};
 }
 
 function genSort(L){
-  const cs=shuffle(COLORS),ss=shuffle(SHAPES);let boxes,item,answer;
-  if(L<=1){boxes=[0,1].map(i=>rep(T(ss[0],cs[i]),3).map(t=>[t]));answer=ri(2);item=[T(ss[0],cs[answer])];}
-  else if(L===2){boxes=[0,1].map(i=>rep(T(ss[i],cs[0]),3).map(t=>[t]));answer=ri(2);item=[T(ss[answer],cs[0])];}
-  else if(L===3){boxes=[0,1].map(i=>shuffle([2,3,4]).map(j=>[T(ss[j],cs[i])]));answer=ri(2);item=[T(ss[pick([2,3,4,5])],cs[answer])];}
-  else if(L===4){boxes=[0,1,2].map(i=>shuffle([3,4,5]).map(j=>[T(ss[i],cs[j])]));answer=ri(3);item=[T(ss[answer],cs[pick([0,3,4,5])])];}
+  const cs=shuffle(COLORS),ss=shuffle(SHAPES);let boxes,item,answer,kind,why;
+  if(L<=1){kind='color';why='Each box holds one colour.';boxes=[0,1].map(i=>rep(T(ss[0],cs[i]),3).map(t=>[t]));answer=ri(2);item=[T(ss[0],cs[answer])];}
+  else if(L===2){kind='shape';why='Each box holds one shape.';boxes=[0,1].map(i=>rep(T(ss[i],cs[0]),3).map(t=>[t]));answer=ri(2);item=[T(ss[answer],cs[0])];}
+  else if(L===3){kind='color';why='Each box holds one colour. The shapes do not matter.';boxes=[0,1].map(i=>shuffle([2,3,4]).map(j=>[T(ss[j],cs[i])]));answer=ri(2);item=[T(ss[pick([2,3,4,5])],cs[answer])];}
+  else if(L===4){kind='shape';why='Each box holds one shape. The colours do not matter.';boxes=[0,1,2].map(i=>shuffle([3,4,5]).map(j=>[T(ss[i],cs[j])]));answer=ri(3);item=[T(ss[answer],cs[pick([0,3,4,5])])];}
   else if(L===5){
     if(ri(2)){
+      kind='size';why='One box holds small ones. The other holds big ones.';
       boxes=['s','l'].map(z=>{const sh=shuffle([0,1,2]),co=shuffle([0,1,2]);return[0,1,2].map(j=>[T(ss[sh[j]],cs[co[j]],z)]);});
       answer=ri(2);item=[T(ss[ri(4)],cs[ri(4)],['s','l'][answer])];
-    }else{boxes=[1,2,3].map(k=>shuffle([0,1,2]).map(j=>rep(T(ss[0],cs[j]),k)));answer=ri(3);item=rep(T(ss[0],cs[pick([0,1,2,3])]),answer+1);}
+    }else{kind='count';why='Each box holds a different number.';boxes=[1,2,3].map(k=>shuffle([0,1,2]).map(j=>rep(T(ss[0],cs[j]),k)));answer=ri(3);item=rep(T(ss[0],cs[pick([0,1,2,3])]),answer+1);}
   }
   else{
     const twin=()=>rep(T(pick(SHAPES),pick(COLORS)),2),pair=()=>{const s=shuffle(SHAPES),c=shuffle(COLORS);return[T(s[0],c[0]),T(s[1],c[1])];};
+    kind='pair';why='One box holds pairs that match. The other holds pairs that do not match.';
     boxes=[[twin(),twin(),twin()],[pair(),pair(),pair()]];answer=ri(2);item=answer?pair():twin();
   }
   const order=shuffle(boxes.map((_,i)=>i));
-  return{mode:'sort',boxes:order.map(i=>boxes[i]),item,answer:order.indexOf(answer)};
+  return{mode:'sort',kind,clue:'Look at what is the same inside each box.',why,boxes:order.map(i=>boxes[i]),item,answer:order.indexOf(answer)};
 }
 
 function genMirror(L){
@@ -382,17 +459,47 @@ function genMirror(L){
     shuffle(Array.from({length:rows*cols},(_,i)=>i)).slice(0,np).forEach((p,i)=>{left[Math.floor(p/cols)][p%cols]=palette[i%nc];});
     if(kind==='copy'||!left.every(r=>r.every((v,c)=>v===r[cols-1-c])))break;
   }
-  return{mode:'mirror',rows,cols,kind,palette,left,want:left.map(r=>kind==='mirror'?r.slice().reverse():r.slice())};
+  return{mode:'mirror',rows,cols,kind,palette,left,want:left.map(r=>kind==='mirror'?r.slice().reverse():r.slice()),
+    why:kind==='mirror'?'A mirror flips the picture from left to right.':''};
 }
 
-// Three first-try answers in a row move up a level. Two puzzles in a row that needed help move down.
-function adapt(sk,first,struggled){
+// Working memory: look at a peg picture, hide it when ready, then rebuild it.
+function genMemory(L){
+  const [rows,cols,nc,np]=[null,[3,3,1,2],[3,3,1,3],[3,3,1,4],[3,3,2,4],[4,4,2,5],[4,4,2,6]][L];
+  const palette=shuffle(COLORS).slice(0,nc),want=Array.from({length:rows},()=>Array(cols).fill(null));
+  shuffle(Array.from({length:rows*cols},(_,i)=>i)).slice(0,np).forEach((p,i)=>{want[Math.floor(p/cols)][p%cols]=palette[i%nc];});
+  return{mode:'memory',kind:'memory',rows,cols,palette,want,why:''};
+}
+
+// Flexible thinking: the same card goes in a different box when the game changes (colour, shape or number).
+function genSwitch(L){
+  const cs=shuffle(COLORS),ss=shuffle(SHAPES),nb=L>=5?3:2;
+  const rules=L<=1?['color']:L===2?['shape']:(L===3||L===5)?['color','shape']:['color','shape','count'];
+  const useCount=rules.includes('count');
+  const targets=Array.from({length:nb},(_,i)=>rep(T(ss[i],cs[i]),useCount?i+1:1));
+  // Each feature of the card comes from a different box where possible, so only the named game gives the answer.
+  let from;
+  for(;;){
+    from={shape:ri(nb),color:ri(nb),count:useCount?ri(nb):0};
+    const used=useCount?[from.shape,from.color,from.count]:[from.shape,from.color];
+    if(new Set(used).size===Math.min(nb,used.length))break;
+  }
+  const rule=pick(rules),item=rep(T(ss[from.shape],cs[from.color]),useCount?from.count+1:1);
+  const word={color:'colour',shape:'shape',count:'number'}[rule];
+  const val=rule==='color'?item[0].color:rule==='shape'?nm(item[0].shape):String(item.length);
+  return{mode:'switch',kind:rule,rule,boxes:targets.map(t=>[t]),item,answer:from[rule],
+    clue:'This is the '+word+' game. Find the same '+word+'.',
+    why:word[0].toUpperCase()+word.slice(1)+' game: '+val+' goes with '+val+'.'};
+}
+
+// First-try answers in a row move up a level (three, or four where a guess is 50:50). Two puzzles in a row that needed help move down.
+function adapt(sk,first,struggled,need){
   if(first){sk.up++;sk.down=0;}else{sk.up=0;sk.down=struggled?sk.down+1:0;}
-  if(sk.up>=3&&sk.level<MAXL){sk.level++;sk.up=0;return 1;}
+  if(sk.up>=(need||3)&&sk.level<MAXL){sk.level++;sk.up=0;return 1;}
   if(sk.down>=2&&sk.level>1){sk.level--;sk.down=0;return-1;}
   return 0;
 }
-if(typeof module!=='undefined')module.exports={COLORS,SHAPES,MAXL,keyC,keyT,same,consistent,genNext,genOdd,genGrid,genSame,genSort,genMirror,adapt};
+if(typeof module!=='undefined')module.exports={COLORS,SHAPES,MAXL,keyC,keyT,same,describe,consistent,genNext,genOdd,genGrid,genSame,genSort,genMirror,genMemory,genSwitch,adapt};
 /*LOGIC-END*/
 
 const MODES=[
@@ -401,7 +508,9 @@ const MODES=[
   {id:'grid',name:'Fill the grid',color:'green',gen:genGrid},
   {id:'same',name:'Same change',color:'purple',gen:genSame},
   {id:'sort',name:'Sort it',color:'red',gen:genSort},
-  {id:'mirror',name:'Peg mirror',color:'yellow',gen:genMirror}];
+  {id:'mirror',name:'Peg mirror',color:'yellow',gen:genMirror},
+  {id:'memory',name:'Remember',color:'pink',gen:genMemory},
+  {id:'switch',name:'Switch',color:'teal',gen:genSwitch}];
 const MODE=Object.fromEntries(MODES.map(m=>[m.id,m]));
 const BOARD=50,KEY='thinking-pegs-v1';
 const $=id=>document.getElementById(id);
@@ -409,15 +518,20 @@ const el=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;
 let S,R=null;
 
 /* ---------- saved progress (this browser only) ---------- */
-const fresh=()=>({settings:{sound:false,autoRead:false,motion:true,roundLen:8,nOpt:3,auto:true},
-  skills:Object.fromEntries(MODES.map(m=>[m.id,{level:1,up:0,down:0,solved:0,first:0,on:true}])),board:[],boards:0});
+const fresh=()=>({settings:{sound:false,autoRead:false,motion:true,roundLen:8,nOpt:3,auto:true,turns:false},
+  skills:Object.fromEntries(MODES.map(m=>[m.id,{level:1,best:1,up:0,down:0,solved:0,first:0,on:true}])),board:[],boards:0,days:{},review:[]});
 function load(seed){
   let d=seed&&seed.skills?seed:null;
   if(!d){try{d=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){d=null;}}
   const f=fresh();if(!d||typeof d!=='object')return f;
   Object.assign(f.settings,d.settings||{});
-  for(const m of MODES){Object.assign(f.skills[m.id],(d.skills||{})[m.id]||{});const k=f.skills[m.id];k.level=Math.min(MAXL,Math.max(1,k.level|0||1));}
+  for(const m of MODES){
+    Object.assign(f.skills[m.id],(d.skills||{})[m.id]||{});const k=f.skills[m.id];
+    k.level=Math.min(MAXL,Math.max(1,k.level|0||1));k.best=Math.min(MAXL,Math.max(k.level,k.best|0||1));
+  }
   f.board=Array.isArray(d.board)?d.board.filter(x=>MODE[x]).slice(0,BOARD):[];f.boards=d.boards|0;
+  if(d.days&&typeof d.days==='object')for(const[k,v]of Object.entries(d.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object')f.days[k]={n:v.n|0,f:v.f|0};
+  if(Array.isArray(d.review))f.review=d.review.filter(r=>r&&MODE[r.id]).slice(0,3).map(r=>({id:r.id,level:Math.min(MAXL,Math.max(1,r.level|0||1)),kind:String(r.kind||'')}));
   return f;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -431,12 +545,6 @@ const SHAPE_SVG={circle:'<circle cx="50" cy="50" r="42"/>',square:'<rect x="11" 
 function tokenSVG(t){
   const [f,s]=HEX[t.color],k={s:.5,m:.74,l:1}[t.size];
   return'<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50) scale('+k+') translate(-50 -50)" fill="'+f+'" stroke="'+s+'" stroke-width="5" stroke-linejoin="round">'+SHAPE_SVG[t.shape]+'</g></svg>';
-}
-const NAME={hex:'hexagon'},SIZEWORD={s:'small ',m:'',l:'big '};
-function describe(c){
-  const one=t=>SIZEWORD[t.size]+t.color+' '+(NAME[t.shape]||t.shape);
-  if(c.every(t=>keyT(t)===keyT(c[0])))return(c.length>1?c.length+' ':'')+one(c[0])+(c.length>1?'s':'');
-  return c.map(one).join(' and ');
 }
 function paintCell(e,c){e.className='cell n'+c.length;e.innerHTML=c.map(tokenSVG).join('');e.setAttribute('aria-label',describe(c));}
 function cellEl(c,tag){const e=document.createElement(tag||'span');paintCell(e,c);if(tag!=='button')e.setAttribute('role','img');return e;}
@@ -520,31 +628,43 @@ function applySettings(){
 }
 
 /* ---------- a round ---------- */
+const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
 function startRound(modeId){
   const on=MODES.filter(m=>S.skills[m.id].on);if(!on.length)return;
   const list=modeId?[MODE[modeId]]:on,queue=[];
-  for(let i=0;i<S.settings.roundLen;i++)queue.push(list[i%list.length].id);
-  R={queue,i:0,won:0,only:modeId||null};
+  for(let i=0;i<S.settings.roundLen;i++)queue.push({id:list[i%list.length].id});
+  // Puzzle types that needed help last time come back early in this round.
+  const due=S.review.filter(r=>MODE[r.id]&&S.skills[r.id].on&&(!modeId||r.id===modeId)).slice(0,2);
+  due.forEach((r,k)=>{const j=1+2*k;if(j<queue.length)queue[j]={id:r.id,level:r.level,kind:r.kind,retry:true};});
+  S.review=S.review.filter(r=>!due.includes(r));
+  R={queue,i:0,n:0,won:0,only:modeId||null};
   show('play');nextPuzzle();
 }
 function drawRound(){
   const host=$('roundPegs');host.textContent='';
-  R.queue.forEach((id,i)=>host.append(el('span','h'+(i<R.i?' peg c-'+MODE[id].color:''))));
+  R.queue.forEach((q,i)=>host.append(el('span','h'+(i<R.i?' peg c-'+MODE[q.id].color:''))));
   host.setAttribute('aria-label',R.i+' of '+R.queue.length+' puzzles done');
 }
 function nextPuzzle(){
   if(R.i>=R.queue.length){finishRound();return;}
-  const id=R.queue[R.i];
-  R.p=MODE[id].gen(S.skills[id].level,S.settings.nOpt);
+  const it=R.queue[R.i],lvl=Math.min(MAXL,Math.max(1,it.level||S.skills[it.id].level));
+  let p=MODE[it.id].gen(lvl,S.settings.nOpt);
+  if(it.kind)for(let g=0;g<40&&p.kind!==it.kind;g++)p=MODE[it.id].gen(lvl,S.settings.nOpt);
+  R.p=p;R.level=lvl;R.partner=!!S.settings.turns&&R.n%2===1;R.n++;
   R.wrong=0;R.checks=0;R.hints=0;R.done=false;R.btns=[];
   drawRound();render();
-  if(S.settings.autoRead)say($('prompt').textContent);
+  if(S.settings.autoRead)say((S.settings.turns?$('turn').textContent+'. ':'')+$('prompt').textContent);
 }
 function finishRound(){
   $('doneMsg').textContent='You won '+R.won+(R.won===1?' peg.':' pegs.');
   drawBoard($('board2'));show('done');$('doneTitle').focus({preventScroll:true});celebrate(null,'shower');
 }
 function setStatus(t,cheer){const s=$('status');s.textContent=t;s.classList.toggle('cheer',!!cheer);}
+const RULE_NAME={color:'Colour',shape:'Shape',count:'Number'};
+const CUE_ICON={
+  color:'<svg viewBox="0 0 62 24" aria-hidden="true"><path d="M5 19l9-14" stroke="#E0513F" stroke-width="7" stroke-linecap="round"/><path d="M26 19l9-14" stroke="#3478E5" stroke-width="7" stroke-linecap="round"/><path d="M47 19l9-14" stroke="#F4BE1A" stroke-width="7" stroke-linecap="round"/></svg>',
+  shape:'<svg viewBox="0 0 62 24" aria-hidden="true"><g fill="none" stroke="#17302F" stroke-width="2.6" stroke-linejoin="round"><circle cx="10" cy="12" r="8"/><rect x="23" y="4" width="16" height="16"/><path d="M53 4l8 16H45z"/></g></svg>',
+  count:'<svg viewBox="0 0 62 24" aria-hidden="true"><g fill="#17302F"><circle cx="6" cy="12" r="3.5"/><circle cx="22" cy="12" r="3.5"/><circle cx="31" cy="12" r="3.5"/><circle cx="44" cy="6" r="3.5"/><circle cx="53" cy="6" r="3.5"/><circle cx="48.5" cy="17" r="3.5"/></g></svg>'};
 function promptFor(p){
   switch(p.mode){
     case'next':return p.hole===p.seq.length-1?'What comes next?':'What is missing?';
@@ -552,13 +672,16 @@ function promptFor(p){
     case'grid':return'What goes in the empty space?';
     case'same':return'Do the same change. What goes here?';
     case'sort':return'Which box does it go in?';
+    case'switch':return RULE_NAME[p.rule]+' game. Which box?';
+    case'memory':return'Look carefully. Then tap Hide.';
     default:return p.kind==='copy'?'Make the same picture.':'Make the mirror picture.';
   }
 }
 function render(){
   const p=R.p,stage=$('stage'),ch=$('choices');
-  stage.textContent='';ch.textContent='';stage.className='stage '+p.mode;ch.className='choices';
-  $('prompt').textContent=promptFor(p);setStatus('');
+  stage.textContent='';ch.textContent='';stage.className='stage '+p.mode;stage.dataset.mode=p.mode;ch.className='choices';
+  $('prompt').textContent=promptFor(p);setStatus('');$('why').textContent='';
+  const t=$('turn');t.hidden=!S.settings.turns;t.textContent=R.partner?"Partner's turn":'Your turn';t.classList.toggle('partner',R.partner);
   const nb=$('btnNext');nb.hidden=true;nb.textContent=R.i===R.queue.length-1?'Finish':'Next';
   if(p.mode==='next'){
     const row=el('div','seq');p.seq.forEach((c,i)=>row.append(i===p.hole?slot():cellEl(c)));stage.append(row);opts(p.options,ch);
@@ -569,15 +692,18 @@ function render(){
     const g=el('div','pairs');g.append(cellEl(p.a),arrow(),cellEl(p.b),cellEl(p.c),arrow(),slot());stage.append(g);opts(p.options,ch);
   }else if(p.mode==='odd'){
     const g=el('div','items');g.dataset.n=p.options.length;stage.append(g);opts(p.options,g);
-  }else if(p.mode==='sort'){
+  }else if(p.mode==='sort'||p.mode==='switch'){
+    stage.className='stage sort';
+    if(p.mode==='switch'){const cue=el('div','cue');cue.innerHTML=CUE_ICON[p.rule];const b=el('b');b.textContent=RULE_NAME[p.rule]+' game';cue.append(b);stage.append(cue);}
     const it=cellEl(p.item);it.classList.add('loose');it.id='loose';
-    const row=el('div','boxes');row.dataset.n=p.boxes.length;
+    const row=el('div','boxes'+(p.mode==='switch'?' one':''));row.dataset.n=p.boxes.length;
     p.boxes.forEach((b,i)=>{
       const btn=el('button','box');btn.type='button';btn.setAttribute('aria-label','Box '+(i+1)+': '+b.map(describe).join(', '));
       b.forEach(c=>btn.append(cellEl(c)));btn.onclick=()=>choose(i,btn);row.append(btn);R.btns.push(btn);
     });
     stage.append(it,row);
-  }else renderMirror(p,stage,ch);
+  }else if(p.mode==='memory')renderMemory(p,stage,ch);
+  else renderMirror(p,stage,ch);
 }
 function opts(list,host){
   if(host.id==='choices')host.style.setProperty('--n',list.length);
@@ -586,51 +712,107 @@ function opts(list,host){
 function choose(i,btn){
   if(R.done)return;const p=R.p;
   if(i!==p.answer){
-    R.wrong++;btn.disabled=true;btn.classList.add('tried');setStatus('Not that one. Try another.');
+    // First miss: point at where to look. Second miss: show the answer.
+    R.wrong++;btn.disabled=true;btn.classList.add('tried');
+    const clue=R.wrong===1&&p.clue?p.clue:'Try another.';setStatus('Not that one. '+clue);
+    if(S.settings.autoRead&&R.wrong===1&&p.clue)say(p.clue);
     if(R.wrong>=2)R.btns[p.answer].classList.add('hint');
     return;
   }
   R.btns.forEach(b=>{b.disabled=true;b.classList.remove('hint');});btn.classList.add('right');
   const s=$('slot');
   if(s){paintCell(s,p.options[i]);s.classList.add('filled');s.removeAttribute('id');}
-  if(p.mode==='sort'){const it=$('loose');it.classList.remove('loose');it.classList.add('filled');it.removeAttribute('id');btn.append(it);}
+  if(p.mode==='sort'||p.mode==='switch'){const it=$('loose');it.classList.remove('loose');it.classList.add('filled');it.removeAttribute('id');btn.append(it);}
   win(R.wrong===0,R.wrong>=2,s||btn);
+}
+// Show the rule behind the answer: one line of words, plus a mark on the picture where that helps.
+function showWhy(p){
+  $('why').textContent=p.why||'';
+  const st=$('stage');
+  if(p.mode==='next'&&p.period)[...st.querySelectorAll('.seq .cell')].forEach((c,i)=>{if(i&&i%p.period===0)c.classList.add('gap');});
+  if(p.mode==='grid'){const r0=Math.floor(p.hole/p.cols),c0=p.hole%p.cols;[...st.querySelectorAll('.matrix .cell')].forEach((c,i)=>{if(Math.floor(i/p.cols)===r0||i%p.cols===c0)c.classList.add('lit');});}
 }
 function win(first,struggled,anchor){
   R.done=true;
-  const id=R.queue[R.i],sk=S.skills[id];
-  sk.solved++;if(first)sk.first++;
-  if(S.settings.auto)adapt(sk,first,struggled);
+  const it=R.queue[R.i],id=it.id,sk=S.skills[id],p=R.p;
+  if(!R.partner){
+    sk.solved++;if(first)sk.first++;
+    const d=today(),day=S.days[d]||(S.days[d]={n:0,f:0});day.n++;if(first)day.f++;
+    const keys=Object.keys(S.days).sort();while(keys.length>60)delete S.days[keys.shift()];
+    if(struggled&&!it.retry){
+      // Bring this type of puzzle back after one other puzzle, or early in the next round.
+      const again={id,level:R.level,kind:p.kind,retry:true},j=R.i+2;
+      if(j<R.queue.length&&!R.queue[j].retry)R.queue[j]=again;
+      else if(S.review.length<3)S.review.push({id,level:R.level,kind:p.kind});
+    }
+    const twoChoice=(p.mode==='sort'||p.mode==='switch')&&p.boxes.length===2;
+    if(S.settings.auto&&R.level===sk.level)adapt(sk,first,struggled,twoChoice?4:3);
+    sk.best=Math.max(sk.best||1,sk.level);
+  }
   if(S.board.length>=BOARD){S.board=[];S.boards++;}
   S.board.push(id);R.won++;R.i++;save();drawRound();chime();
   const msg=first?pick(PRAISE):'Yes! That fits.';
-  setStatus(msg,true);celebrate(anchor,first?'burst':'small');
-  if(S.settings.autoRead)say(msg);
+  setStatus(msg,true);showWhy(p);celebrate(anchor,first?'burst':'small');
+  if(S.settings.autoRead)say(msg+' '+(p.why||''));
   const nb=$('btnNext');nb.hidden=false;nb.focus({preventScroll:true});
   if(nb.scrollIntoView)nb.scrollIntoView({block:'nearest'});
 }
 
-/* ---------- peg mirror ---------- */
-function renderMirror(p,stage,ch){
-  R.grid=p.want.map(r=>r.map(()=>null));R.sel=p.palette[0];R.cells=[];
-  const wrap=el('div','mirror'),left=el('div','half'),right=el('div','half');
-  for(const h of[left,right])h.style.gridTemplateColumns='repeat('+p.cols+',1fr)';
-  left.setAttribute('role','img');left.setAttribute('aria-label','Picture to '+(p.kind==='copy'?'copy':'mirror'));
-  p.left.forEach(row=>row.forEach(v=>left.append(el('span','h'+(v?' peg c-'+v:'')))));
-  p.want.forEach((row,r)=>{R.cells.push([]);row.forEach((_,c)=>{
-    const b=el('button','h');b.type='button';b.onclick=()=>tapHole(r,c);right.append(b);R.cells[r].push(b);paintHole(r,c);
-  });});
-  wrap.append(left,el('span','mid '+p.kind),right);stage.append(wrap);
-  ch.classList.add('tools');
+/* ---------- peg boards: mirror and remember ---------- */
+function paletteEl(p){
   const pal=el('div','pal');
   p.palette.forEach(col=>{
     const b=el('button','peg pick c-'+col);b.type='button';b.setAttribute('aria-label',col+' peg');b.setAttribute('aria-pressed',String(col===R.sel));
     b.onclick=()=>{R.sel=col;pal.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));};
     pal.append(b);
   });
-  const chk=el('button','tool'),hlp=el('button','tool');
-  chk.type=hlp.type='button';chk.textContent='Check';hlp.textContent='Help me';chk.onclick=checkMirror;hlp.onclick=helpMirror;
+  return pal;
+}
+function toolBtn(text,fn){const b=el('button','tool');b.type='button';b.textContent=text;b.onclick=fn;return b;}
+function holeGrid(p,host){
+  host.style.gridTemplateColumns='repeat('+p.cols+',1fr)';R.cells=[];
+  p.want.forEach((row,r)=>{R.cells.push([]);row.forEach((_,c)=>{
+    const b=el('button','h');b.type='button';b.onclick=()=>tapHole(r,c);host.append(b);R.cells[r].push(b);
+  });});
+}
+function renderMirror(p,stage,ch){
+  R.want=p.want;R.phase='build';R.grid=p.want.map(r=>r.map(()=>null));R.sel=p.palette[0];
+  const wrap=el('div','mirror'),left=el('div','half'),right=el('div','half');
+  left.style.gridTemplateColumns='repeat('+p.cols+',1fr)';
+  left.setAttribute('role','img');left.setAttribute('aria-label','Picture to '+(p.kind==='copy'?'copy':'mirror'));
+  p.left.forEach(row=>row.forEach(v=>left.append(el('span','h'+(v?' peg c-'+v:'')))));
+  holeGrid(p,right);R.cells.forEach((row,r)=>row.forEach((_,c)=>paintHole(r,c)));
+  wrap.append(left,el('span','mid '+p.kind),right);stage.append(wrap);
+  ch.classList.add('tools');
+  const pal=paletteEl(p),chk=toolBtn('Check',checkBoard),hlp=toolBtn('Help me',helpBoard);
   ch.append(pal,chk,hlp);R.tools=[chk,hlp,...pal.children];
+}
+function renderMemory(p,stage,ch){
+  R.want=p.want;R.sel=p.palette[0];R.grid=p.want.map(r=>r.map(()=>null));
+  const wrap=el('div','mirror'),bd=el('div','half solo');
+  holeGrid(p,bd);wrap.append(bd);stage.append(wrap);ch.classList.add('tools');
+  memoryLook();
+}
+// The child decides when to hide the picture, so there is no time pressure.
+function memoryLook(){
+  R.phase='look';const ch=$('choices');ch.textContent='';
+  R.want.forEach((row,r)=>row.forEach((v,c)=>{
+    const b=R.cells[r][c];b.disabled=true;b.className='h'+(v?' peg c-'+v:'');
+    b.setAttribute('aria-label','Row '+(r+1)+', hole '+(c+1)+', '+(v?v+' peg':'empty'));
+  }));
+  $('prompt').textContent='Look carefully. Then tap Hide.';
+  const hide=el('button','big');hide.type='button';hide.textContent='Hide';hide.onclick=memoryBuild;
+  ch.append(hide);R.tools=[hide];
+}
+function memoryBuild(){
+  if(R.done)return;
+  R.phase='build';const ch=$('choices');ch.textContent='';
+  R.grid=R.want.map(r=>r.map(()=>null));
+  R.cells.forEach((row,r)=>row.forEach((b,c)=>{b.disabled=false;paintHole(r,c);}));
+  $('prompt').textContent='Put the pegs back.';setStatus('');
+  const pal=paletteEl(R.p),chk=toolBtn('Check',checkBoard),again=toolBtn('Show me again',()=>{if(R.done)return;R.hints++;memoryLook();});
+  ch.append(pal,chk,again);R.tools=[chk,again,...pal.children];
+  if(S.settings.autoRead)say('Put the pegs back.');
 }
 function paintHole(r,c,extra){
   const b=R.cells[r][c],v=R.grid[r][c];
@@ -638,17 +820,18 @@ function paintHole(r,c,extra){
   b.setAttribute('aria-label','Row '+(r+1)+', hole '+(c+1)+', '+(v?v+' peg':'empty'));
 }
 function tapHole(r,c){
-  if(R.done)return;
-  R.grid[r][c]=R.grid[r][c]===R.sel?null:R.sel;paintHole(r,c);tick();mirrorDone();
+  if(R.done||R.phase!=='build')return;
+  R.grid[r][c]=R.grid[r][c]===R.sel?null:R.sel;paintHole(r,c);tick();boardDone();
 }
-function mirrorDone(){
-  if(!R.p.want.every((row,r)=>row.every((v,c)=>v===R.grid[r][c])))return;
+function boardDone(){
+  if(!R.want.every((row,r)=>row.every((v,c)=>v===R.grid[r][c])))return;
   R.cells.flat().forEach(b=>{b.disabled=true;});R.tools.forEach(b=>{b.disabled=true;});
-  win(R.checks===0&&R.hints===0,R.hints>0||R.checks>=2,$('stage'));
+  const hard=R.p.mode==='memory'?R.hints>=2||R.checks>=2:R.hints>0||R.checks>=2;
+  win(R.checks===0&&R.hints===0,hard,$('stage'));
 }
-function checkMirror(){
+function checkBoard(){
   if(R.done)return;let wrong=0;const missing=[];
-  R.p.want.forEach((row,r)=>row.forEach((v,c)=>{
+  R.want.forEach((row,r)=>row.forEach((v,c)=>{
     const g=R.grid[r][c];
     if(g&&g!==v){wrong++;R.grid[r][c]=null;paintHole(r,c,'out');}
     if(v&&R.grid[r][c]!==v)missing.push([r,c]);
@@ -657,22 +840,24 @@ function checkMirror(){
   setStatus(wrong?'Some pegs came out. Look again.':'Not finished yet. Add more pegs.');
   if(R.checks>=2&&missing.length){const[r,c]=missing[0];paintHole(r,c,'hint');}
 }
-function helpMirror(){
+function helpBoard(){
   if(R.done)return;
-  for(let r=0;r<R.p.rows;r++)for(let c=0;c<R.p.cols;c++)if(R.grid[r][c]!==R.p.want[r][c]){
-    R.grid[r][c]=R.p.want[r][c];R.hints++;paintHole(r,c);setStatus('There is one. Keep going.');mirrorDone();return;
+  for(let r=0;r<R.p.rows;r++)for(let c=0;c<R.p.cols;c++)if(R.grid[r][c]!==R.want[r][c]){
+    R.grid[r][c]=R.want[r][c];R.hints++;paintHole(r,c);setStatus('There is one. Keep going.');boardDone();return;
   }
 }
 
 /* ---------- grown-ups panel ---------- */
+const pct=(f,n)=>n?Math.round(100*f/n)+'%':'none yet';
 function summary(){
   const lines=MODES.map(m=>{const k=S.skills[m.id];
-    return m.name+': level '+k.level+' of '+MAXL+', '+k.solved+' solved, '+(k.solved?Math.round(100*k.first/k.solved):0)+'% first try'+(k.on?'':' (off)');});
-  return['Thinking Pegs progress, '+new Date().toISOString().slice(0,10),...lines,'Pegs won: '+(S.boards*BOARD+S.board.length)].join('\n');
+    return m.name+': level '+k.level+' of '+MAXL+' (best '+(k.best||k.level)+'), '+k.solved+' solved, '+pct(k.first,k.solved)+' first try'+(k.on?'':' (off)');});
+  const days=Object.keys(S.days).sort().slice(-7).map(d=>d+': '+S.days[d].n+' puzzles, '+pct(S.days[d].f,S.days[d].n)+' first try');
+  return['Thinking Pegs progress, '+today(),...lines,'Pegs won: '+(S.boards*BOARD+S.board.length),'Recent days:',...(days.length?days:['none yet'])].join('\n');
 }
 function fillGrown(){
   const st=S.settings;
-  $('setSound').checked=st.sound;$('setRead').checked=st.autoRead;$('setMotion').checked=st.motion;$('setAuto').checked=st.auto;
+  $('setSound').checked=st.sound;$('setRead').checked=st.autoRead;$('setMotion').checked=st.motion;$('setAuto').checked=st.auto;$('setTurns').checked=st.turns;
   $('setLen').value=String(st.roundLen);$('setOpt').value=String(st.nOpt);
   const tb=$('skillTable').tBodies[0];tb.textContent='';
   for(const m of MODES){
@@ -682,10 +867,17 @@ function fillGrown(){
     on.onchange=()=>{k.on=on.checked;if(!MODES.some(x=>S.skills[x.id].on)){k.on=true;on.checked=true;}save();$('sumText').value=summary();};
     const lv=el('select');lv.id='lvl-'+m.id;lv.setAttribute('aria-label',m.name+' level');
     for(let i=1;i<=MAXL;i++){const o=el('option');o.textContent=String(i);lv.append(o);}
-    lv.value=String(k.level);lv.onchange=()=>{k.level=+lv.value;k.up=k.down=0;save();$('sumText').value=summary();};
-    const cells=[name,on,lv,String(k.solved),k.solved?Math.round(100*k.first/k.solved)+'%':'none yet'];
+    lv.value=String(k.level);lv.onchange=()=>{k.level=+lv.value;k.best=Math.max(k.best||1,k.level);k.up=k.down=0;save();$('sumText').value=summary();};
+    const cells=[name,on,lv,String(k.solved),pct(k.first,k.solved)];
     cells.forEach((x,i)=>{if(i===0){tr.append(x);return;}const td=el('td');if(typeof x==='string')td.textContent=x;else td.append(x);tr.append(td);});
     tb.append(tr);
+  }
+  const dt=$('dayTable').tBodies[0],days=Object.keys(S.days).sort().slice(-7).reverse();dt.textContent='';
+  if(!days.length){const tr=el('tr'),td=el('td');td.colSpan=3;td.textContent='No play recorded yet.';tr.append(td);dt.append(tr);}
+  for(const d of days){
+    const tr=el('tr'),th=el('th');th.scope='row';th.textContent=d;tr.append(th);
+    for(const x of[String(S.days[d].n),pct(S.days[d].f,S.days[d].n)]){const td=el('td');td.textContent=x;tr.append(td);}
+    dt.append(tr);
   }
   $('sumText').value=summary();$('copyMsg').textContent='';$('resetAsk').hidden=true;
 }
@@ -711,7 +903,7 @@ function wire(){
   $('btnClose').onclick=closeGrown;
   $('grown').addEventListener('keydown',e=>{if(e.key==='Escape')closeGrown();});
   bindSetting('setSound','sound',t=>t.checked);bindSetting('setRead','autoRead',t=>t.checked);
-  bindSetting('setMotion','motion',t=>t.checked);bindSetting('setAuto','auto',t=>t.checked);
+  bindSetting('setMotion','motion',t=>t.checked);bindSetting('setAuto','auto',t=>t.checked);bindSetting('setTurns','turns',t=>t.checked);
   bindSetting('setLen','roundLen',t=>+t.value);bindSetting('setOpt','nOpt',t=>+t.value);
   $('btnCopy').onclick=()=>{
     const t=$('sumText');t.value=summary();
