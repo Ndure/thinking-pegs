@@ -19,6 +19,18 @@ Play it: https://ndure.github.io/thinking-pegs/
 
 Each game has six levels. A game moves up a level after three first-try answers in a row (four where there are only two choices) and eases down after two puzzles in a row that needed help.
 
+## Tuned for one child
+
+The defaults follow what one child's parents reported: he plays on a phone, reads English, loves vehicles, gets over-excited by sound and fast animation, is upset by getting things wrong, would play all day, and has an adult beside him. Every default below can be changed in the grown-ups panel.
+
+- Pictures are vehicles (car, bus, boat, plane, lorry, train). Shapes are an option.
+- Celebration is calm: the answer settles into place with a line of praise. The peg burst is an option.
+- The first time a new kind of puzzle appears, the answer glows and the reason is shown.
+- A miss is answered with "Good try" and a clue. Nothing buzzes, shakes or turns red.
+- Each round opens one level easier.
+- The game closes for the day after three rounds, with the remaining rounds shown on the home screen. A grown-up can allow one more.
+- Every third solved puzzle reminds the adult to ask, "How did you know?"
+
 ## How it teaches
 
 - The first miss gives a clue about where to look. The second miss makes the right answer glow.
@@ -47,4 +59,4 @@ The game asks for no name and no account. Progress is stored only in the browser
 
 ## Status
 
-Second version. The puzzle generators are checked by script (each generated puzzle has exactly one defensible answer) and every game is played through at every level in a simulated browser. The difficulty levels are an estimate and have not been validated with children. The teaching features follow general learning principles (explanatory feedback, revisiting missed material, practice near the edge of ability); nobody has measured whether this game improves reasoning outside the game. This is an enrichment game, not a therapy or assessment tool.
+Third version. The puzzle generators are checked by script (each generated puzzle has exactly one defensible answer) and every game is played through at every level in a simulated browser. The difficulty levels are an estimate and have not been validated with children. The teaching features follow general learning principles (explanatory feedback, revisiting missed material, practice near the edge of ability); nobody has measured whether this game improves reasoning outside the game. This is an enrichment game, not a therapy or assessment tool.

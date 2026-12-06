@@ -36,6 +36,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:84px;border:0;border-radius:24px;background:var(--accent);color:var(--accent-ink);font:800 2rem/1 var(--display);box-shadow:0 6px 0 #C79600}
 .big:active{transform:translateY(3px);box-shadow:0 3px 0 #C79600}
 .big svg{width:30px;height:30px}
+.today{display:flex;align-items:center;gap:6px;margin:-6px 0 14px;color:var(--muted);font-size:.95rem}
+.today .peg{width:16px;height:16px}
+.rest{margin-bottom:18px;padding:22px;border:2px solid var(--line);border-radius:22px;background:var(--surface);text-align:center}
+.rest h2{font-size:1.7rem}
+.rest p{margin:8px 0 0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border:2px solid var(--line);border-radius:18px;background:var(--surface);text-align:left;box-shadow:0 4px 0 var(--line)}
 .tile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
@@ -55,9 +60,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     <div class="dots" aria-hidden="true"><span class="peg c-red"></span><span class="peg c-blue"></span><span class="peg c-yellow"></span></div>
   </div>
   <p class="lead">Solve a puzzle. Win a peg. Fill your board.</p>
+  <p id="today" class="today" hidden></p>
+  <div id="rest" class="rest" hidden><h2>All done for today</h2><p>Your pegs are safe. Come back tomorrow.</p></div>
   <button id="btnPlay" class="big" type="button">Play <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></button>
 
-  <div class="tiles" aria-label="Choose one game">
+  <div id="tiles" class="tiles" aria-label="Choose one game">
     <button class="tile" type="button" data-mode="next">
       <svg viewBox="0 0 80 40" aria-hidden="true"><circle cx="10" cy="20" r="7" fill="#3478E5"/><rect x="22" y="13" width="14" height="14" rx="2" fill="#F4BE1A"/><circle cx="48" cy="20" r="7" fill="#3478E5"/><rect x="60" y="13" width="14" height="14" rx="2" fill="none" stroke="#48625F" stroke-width="2" stroke-dasharray="3 3"/></svg>
       <b><i class="peg c-blue"></i>What's next</b></button>
@@ -130,7 +137,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .half{display:grid;gap:6px;flex:1;max-width:230px;align-content:center}
 .mid{flex:none;width:5px;border-radius:3px;background:#7FA3A6}
 .mid.mirror{background:repeating-linear-gradient(var(--accent) 0 8px,transparent 8px 14px)}
-.half .out{animation:shake .4s ease-in-out}
+.half .out{animation:fadein .5s ease-out}
 .half .peg{animation:hop .3s ease-out}
 .pal{display:flex;gap:10px}
 .pick{width:56px;height:56px;border:0;padding:0}
@@ -149,12 +156,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .boxes.one .box .cell{max-width:84px}
 .half.solo{max-width:250px}
 .choices.tools .big{max-width:260px}
+.ask{width:max-content;max-width:100%;margin:0 auto 10px;padding:4px 14px;border:2px dashed var(--line);border-radius:999px;color:var(--muted);font-size:.9rem}
+.cue .mini{display:flex;width:66px}
+.cue .mini svg{width:33.3%;height:auto}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .after{display:flex;justify-content:center;min-height:84px}
 .after .big{max-width:320px}
 @keyframes hop{0%{transform:scale(.7)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @keyframes glow{50%{box-shadow:0 0 0 7px rgba(244,190,26,.5)}}
-@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes fadein{0%{opacity:.3}100%{opacity:1}}
 </style>
 <section id="play" hidden aria-labelledby="prompt">
   <div class="bar">
@@ -168,6 +178,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   <div id="choices" class="choices"></div>
   <p id="status" aria-live="polite"></p>
   <p id="why" aria-live="polite"></p>
+  <p id="ask" class="ask" hidden>Grown-up: ask, &ldquo;How did you know?&rdquo;</p>
   <div class="after"><button id="btnNext" class="big" type="button" hidden>Next</button></div>
 </section>
 
@@ -216,6 +227,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       <li>The first miss gives a clue about where to look. The second miss makes the right answer glow.</li>
       <li>Every solved puzzle shows the reason in one line under the praise.</li>
       <li>A puzzle type that needed help comes back a little later, and again in the next round.</li>
+      <li>The first time a new kind of puzzle appears, the answer glows and the reason is shown, so the first meeting is a success.</li>
+      <li>A miss is answered with &ldquo;Good try&rdquo; and a clue. Nothing buzzes, shakes or turns red.</li>
+      <li>Each round opens one level easier, so it starts with a win.</li>
       <li>Remember trains working memory. Switch trains changing rules without getting stuck.</li>
     </ul>
     <h3>How to help your child get more from it</h3>
@@ -225,6 +239,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       <li>Wait before helping. A short struggle is where the learning happens.</li>
       <li>If your child does not read yet, turn on Read each question aloud. The game then speaks the clue and the reason.</li>
       <li>Try Take turns: you and your child solve alternate puzzles. Your turns do not change the levels.</li>
+      <li>The game closes for the day after the set number of rounds. A fixed ending that the game announces is usually easier than an adult taking the phone away.</li>
     </ul>
     <h3>Settings</h3>
     <label class="row"><input type="checkbox" id="setSound"> Sound effects</label>
@@ -232,6 +247,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     <label class="row"><input type="checkbox" id="setMotion"> Movement and celebrations</label>
     <label class="row"><input type="checkbox" id="setAuto"> Adjust levels automatically</label>
     <label class="row"><input type="checkbox" id="setTurns"> Take turns with a partner</label>
+    <label class="row"><input type="checkbox" id="setDemo"> Show the answer the first time a new kind of puzzle appears</label>
+    <label class="row"><input type="checkbox" id="setTalk"> Remind the adult to ask &ldquo;How did you know?&rdquo;</label>
+    <label class="row">Pictures <select id="setTheme"><option value="vehicles">Vehicles</option><option value="shapes">Shapes</option></select></label>
+    <label class="row">Celebration <select id="setCeleb"><option value="calm">Calm</option><option value="burst">Peg burst</option></select></label>
+    <label class="row">Rounds per day <select id="setDay"><option>2</option><option>3</option><option>4</option><option>6</option><option value="0">No limit</option></select></label>
+    <div class="row"><button id="btnMore" class="tool" type="button">Allow one more round today</button><span id="moreMsg" aria-live="polite"></span></div>
     <label class="row">Puzzles per round <select id="setLen"><option>5</option><option>8</option><option>12</option></select></label>
     <label class="row">Answer choices <select id="setOpt"><option>3</option><option>4</option></select></label>
     <h3>Games and progress</h3>
@@ -271,12 +292,18 @@ const keyT=t=>t.shape+'/'+t.color+'/'+t.size;
 const keyC=c=>c.map(keyT).join('+');
 const same=(a,b)=>keyC(a)===keyC(b);
 
-const NAME={hex:'hexagon'},SIZEWORD={s:'small ',m:'',l:'big '};
+// The same six tokens can be drawn as shapes or as vehicles. The wording follows the pictures.
+const THEMES={shapes:{w:'shape',names:{hex:'hexagon'}},vehicles:{w:'vehicle',names:{circle:'car',square:'bus',triangle:'boat',star:'plane',diamond:'lorry',hex:'train'}}};
+let NAME=THEMES.shapes.names,W='shape';
+function setTheme(t){const th=THEMES[t]||THEMES.shapes;NAME=th.names;W=th.w;}
+const SIZEWORD={s:'small ',m:'',l:'big '};
 const nm=s=>NAME[s]||s;
+const plural=w=>/(s|x|ch|sh)$/.test(w)?w+'es':/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':w+'s';
+const cap=w=>w[0].toUpperCase()+w.slice(1);
 function describe(c){
-  const one=t=>SIZEWORD[t.size]+t.color+' '+nm(t.shape);
-  if(c.every(t=>keyT(t)===keyT(c[0])))return(c.length>1?c.length+' ':'')+one(c[0])+(c.length>1?'s':'');
-  return c.map(one).join(' and ');
+  const one=(t,n)=>SIZEWORD[t.size]+t.color+' '+(n>1?plural(nm(t.shape)):nm(t.shape));
+  if(c.every(t=>keyT(t)===keyT(c[0])))return(c.length>1?c.length+' ':'')+one(c[0],c.length);
+  return c.map(t=>one(t,1)).join(' and ');
 }
 
 // A cell is an array of tokens. Change one attribute to make a near-miss distractor.
@@ -320,12 +347,12 @@ function genNext(L,n){
   const useCyc=(u,len)=>{seq=cyc(u,len);period=u.length;why='It repeats: '+u.map(describe).join(', ')+'.';};
   const useTwo=()=>{
     seq=Array.from({length:7},(_,i)=>[T([s1,s2,s3][i%3],[c1,c2][i%2])]);kind='two';
-    clue='Look at the colours first. Then look at the shapes.';
-    why='Colours take turns: '+c1+', '+c2+'. Shapes take turns: '+[s1,s2,s3].map(nm).join(', ')+'.';
+    clue='Look at the colours first. Then look at the '+W+'s.';
+    why='Colours take turns: '+c1+', '+c2+'. '+cap(W)+'s take turns: '+[s1,s2,s3].map(nm).join(', ')+'.';
   };
   const useCount=(from,step,len)=>{
     seq=Array.from({length:len},(_,i)=>rep(T(s1,c1),from+step*i));kind='count';attrs=['count'];
-    clue='Count the shapes in each box.';why=step>0?'Each step adds one more.':'Each step takes one away.';
+    clue='Count the '+W+'s in each box.';why=step>0?'Each step adds one more.':'Each step takes one away.';
   };
   const v=ri(2);
   if(L<=1)useCyc([[T(s1,c1)],[T(s1,c2)]],5+ri(2));
@@ -349,10 +376,10 @@ function genOdd(L){
   const tell=(attr,a,b)=>{
     kind=attr;
     if(attr==='color'){clue='Look at the colours.';why='The others are all '+a+'. This one is '+b+'.';}
-    else if(attr==='shape'){clue='Look at the shapes.';why='The others are all '+nm(a)+'s. This one is a '+nm(b)+'.';}
+    else if(attr==='shape'){clue='Look at the '+W+'s.';why='The others are all '+plural(nm(a))+'. This one is a '+nm(b)+'.';}
     else if(attr==='size'){clue='Look at the sizes.';why='The others are all '+a+'. This one is '+b+'.';}
-    else if(attr==='count'){clue='Count the shapes in each box.';why='The others all have '+a+'. This one has '+b+'.';}
-    else{clue='Look at each pair. Do the two shapes match?';why=a?'The others are pairs that do not match. This pair matches.':'The others are pairs that match. This pair does not match.';}
+    else if(attr==='count'){clue='Count the '+W+'s in each box.';why='The others all have '+a+'. This one has '+b+'.';}
+    else{clue='Look at each pair. Do the two match?';why=a?'The others are pairs that do not match. This pair matches.':'The others are pairs that match. This pair does not match.';}
   };
   if(L<=1){fill(()=>[T(ss[0],cs[0])]);odd=[T(ss[0],cs[1])];tell('color',cs[0],cs[1]);}
   else if(L===2){
@@ -375,7 +402,7 @@ function genOdd(L){
 
 function genGrid(L,n){
   const cs=shuffle(COLORS),ss=shuffle(SHAPES),cells=[];let rows=3,cols=3,attrs=['color','shape'];
-  const P={shape:'one shape',color:'one colour',size:'one size',count:'the same number'};
+  const P={shape:'the same '+W,color:'the same colour',size:'the same size',count:'the same number'};
   let kind='table',clue='Look along the row. Then look down the column.',why;
   const rc=(a,b)=>{why='Each row has '+P[a]+'. Each column has '+P[b]+'.';};
   const fill=f=>{for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push(f(r,c));};
@@ -391,7 +418,7 @@ function genGrid(L,n){
     else{fill((r,c)=>rep(T(ss[c],cs[c]),r+1));attrs=['count','shape'];kind='count';rc('count','shape');}
   }
   else{
-    const byColor=ri(2),base=[[0,1,2],[1,2,0],[2,0,1]],ro=shuffle([0,1,2]),co=shuffle([0,1,2]),w=byColor?'colour':'shape';
+    const byColor=ri(2),base=[[0,1,2],[1,2,0],[2,0,1]],ro=shuffle([0,1,2]),co=shuffle([0,1,2]),w=byColor?'colour':W;
     fill((r,c)=>{const v=base[ro[r]][co[c]];return[byColor?T(ss[0],cs[v]):T(ss[v],cs[0])];});
     attrs=[byColor?'color':'shape'];kind='latin';
     clue='Each row needs every '+w+' once. So does each column.';why='Every row and every column has each '+w+' once.';
@@ -408,8 +435,8 @@ function genSame(L,n){
     a=[T(ss[0],cs[0],x)];b=[T(ss[0],cs[0],y)];c=[T(ss[1],cs[1],x)];d=[T(ss[1],cs[1],y)];
     cands=[c,[T(ss[0],cs[1],y)],[T(ss[1],cs[0],y)]];why='It gets '+(up?'bigger':'smaller')+'. Nothing else changes.';
   }
-  else if(L===2){kind='color';a=[T(ss[0],cs[0])];b=[T(ss[0],cs[1])];c=[T(ss[1],cs[0])];d=[T(ss[1],cs[1])];cands=[c,[T(ss[1],cs[2])],[T(ss[2],cs[1])]];why='The colour changes to '+cs[1]+'. The shape stays the same.';}
-  else if(L===3){kind='shape';a=[T(ss[0],cs[0])];b=[T(ss[1],cs[0])];c=[T(ss[0],cs[1])];d=[T(ss[1],cs[1])];cands=[c,[T(ss[2],cs[1])],[T(ss[1],cs[2])]];why='The shape changes to a '+nm(ss[1])+'. The colour stays the same.';}
+  else if(L===2){kind='color';a=[T(ss[0],cs[0])];b=[T(ss[0],cs[1])];c=[T(ss[1],cs[0])];d=[T(ss[1],cs[1])];cands=[c,[T(ss[1],cs[2])],[T(ss[2],cs[1])]];why='The colour changes to '+cs[1]+'. The '+W+' stays the same.';}
+  else if(L===3){kind='shape';a=[T(ss[0],cs[0])];b=[T(ss[1],cs[0])];c=[T(ss[0],cs[1])];d=[T(ss[1],cs[1])];cands=[c,[T(ss[2],cs[1])],[T(ss[1],cs[2])]];why='The '+W+' changes to a '+nm(ss[1])+'. The colour stays the same.';}
   else if(L===4){
     const t1=T(ss[0],cs[0]),t2=T(ss[1],cs[1]);byCount=true;attrs=['count'];kind='count';
     if(ri(2)){const k=pick([1,3]);a=rep(t1,2);b=rep(t1,3);c=rep(t2,k);d=rep(t2,k+1);cands=[c,rep(t2,k+2),rep(t1,k+1),rep(t2,k+3)];why='One more is added.';}
@@ -422,7 +449,7 @@ function genSame(L,n){
   else{
     const k=pick([1,3]);byCount=true;attrs=['count','color'];kind='countplus';
     if(ri(2)){a=rep(T(ss[0],cs[0]),2);b=rep(T(ss[0],cs[1]),3);c=rep(T(ss[1],cs[0]),k);d=rep(T(ss[1],cs[1]),k+1);cands=[rep(T(ss[1],cs[1]),k),rep(T(ss[1],cs[0]),k+1),c,rep(T(ss[1],cs[1]),k+2)];why='One more is added and the colour changes to '+cs[1]+'.';}
-    else{a=rep(T(ss[0],cs[0]),2);b=rep(T(ss[1],cs[0]),3);c=rep(T(ss[0],cs[1]),k);d=rep(T(ss[1],cs[1]),k+1);cands=[rep(T(ss[1],cs[1]),k),rep(T(ss[0],cs[1]),k+1),c,rep(T(ss[1],cs[1]),k+2)];why='One more is added and the shape changes to a '+nm(ss[1])+'.';}
+    else{a=rep(T(ss[0],cs[0]),2);b=rep(T(ss[1],cs[0]),3);c=rep(T(ss[0],cs[1]),k);d=rep(T(ss[1],cs[1]),k+1);cands=[rep(T(ss[1],cs[1]),k),rep(T(ss[0],cs[1]),k+1),c,rep(T(ss[1],cs[1]),k+2)];why='One more is added and the '+W+' changes to a '+nm(ss[1])+'.';}
   }
   // Leave out any choice a child could defend with a different rule: a copy of the first answer, or the same final count.
   const ok=x=>!same(x,b)&&!(byCount&&x.length===b.length);
@@ -432,9 +459,9 @@ function genSame(L,n){
 function genSort(L){
   const cs=shuffle(COLORS),ss=shuffle(SHAPES);let boxes,item,answer,kind,why;
   if(L<=1){kind='color';why='Each box holds one colour.';boxes=[0,1].map(i=>rep(T(ss[0],cs[i]),3).map(t=>[t]));answer=ri(2);item=[T(ss[0],cs[answer])];}
-  else if(L===2){kind='shape';why='Each box holds one shape.';boxes=[0,1].map(i=>rep(T(ss[i],cs[0]),3).map(t=>[t]));answer=ri(2);item=[T(ss[answer],cs[0])];}
-  else if(L===3){kind='color';why='Each box holds one colour. The shapes do not matter.';boxes=[0,1].map(i=>shuffle([2,3,4]).map(j=>[T(ss[j],cs[i])]));answer=ri(2);item=[T(ss[pick([2,3,4,5])],cs[answer])];}
-  else if(L===4){kind='shape';why='Each box holds one shape. The colours do not matter.';boxes=[0,1,2].map(i=>shuffle([3,4,5]).map(j=>[T(ss[i],cs[j])]));answer=ri(3);item=[T(ss[answer],cs[pick([0,3,4,5])])];}
+  else if(L===2){kind='shape';why='Each box holds one kind of '+W+'.';boxes=[0,1].map(i=>rep(T(ss[i],cs[0]),3).map(t=>[t]));answer=ri(2);item=[T(ss[answer],cs[0])];}
+  else if(L===3){kind='color';why='Each box holds one colour. The '+W+'s do not matter.';boxes=[0,1].map(i=>shuffle([2,3,4]).map(j=>[T(ss[j],cs[i])]));answer=ri(2);item=[T(ss[pick([2,3,4,5])],cs[answer])];}
+  else if(L===4){kind='shape';why='Each box holds one kind of '+W+'. The colours do not matter.';boxes=[0,1,2].map(i=>shuffle([3,4,5]).map(j=>[T(ss[i],cs[j])]));answer=ri(3);item=[T(ss[answer],cs[pick([0,3,4,5])])];}
   else if(L===5){
     if(ri(2)){
       kind='size';why='One box holds small ones. The other holds big ones.';
@@ -485,7 +512,7 @@ function genSwitch(L){
     if(new Set(used).size===Math.min(nb,used.length))break;
   }
   const rule=pick(rules),item=rep(T(ss[from.shape],cs[from.color]),useCount?from.count+1:1);
-  const word={color:'colour',shape:'shape',count:'number'}[rule];
+  const word={color:'colour',shape:W,count:'number'}[rule];
   const val=rule==='color'?item[0].color:rule==='shape'?nm(item[0].shape):String(item.length);
   return{mode:'switch',kind:rule,rule,boxes:targets.map(t=>[t]),item,answer:from[rule],
     clue:'This is the '+word+' game. Find the same '+word+'.',
@@ -499,7 +526,7 @@ function adapt(sk,first,struggled,need){
   if(sk.down>=2&&sk.level>1){sk.level--;sk.down=0;return-1;}
   return 0;
 }
-if(typeof module!=='undefined')module.exports={COLORS,SHAPES,MAXL,keyC,keyT,same,describe,consistent,genNext,genOdd,genGrid,genSame,genSort,genMirror,genMemory,genSwitch,adapt};
+if(typeof module!=='undefined')module.exports={COLORS,SHAPES,MAXL,keyC,keyT,same,describe,setTheme,plural,consistent,genNext,genOdd,genGrid,genSame,genSort,genMirror,genMemory,genSwitch,adapt};
 /*LOGIC-END*/
 
 const MODES=[
@@ -518,8 +545,9 @@ const el=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;
 let S,R=null;
 
 /* ---------- saved progress (this browser only) ---------- */
-const fresh=()=>({settings:{sound:false,autoRead:false,motion:true,roundLen:8,nOpt:3,auto:true,turns:false},
-  skills:Object.fromEntries(MODES.map(m=>[m.id,{level:1,best:1,up:0,down:0,solved:0,first:0,on:true}])),board:[],boards:0,days:{},review:[]});
+// Defaults follow what this child's parents reported: calm feedback, vehicles, a set number of rounds a day.
+const fresh=()=>({settings:{sound:false,autoRead:false,motion:true,roundLen:8,nOpt:3,auto:true,turns:false,celebrate:'calm',theme:'vehicles',dayRounds:3,demo:true,talk:true},
+  skills:Object.fromEntries(MODES.map(m=>[m.id,{level:1,best:1,up:0,down:0,solved:0,first:0,on:true}])),board:[],boards:0,days:{},review:[],seen:{}});
 function load(seed){
   let d=seed&&seed.skills?seed:null;
   if(!d){try{d=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){d=null;}}
@@ -530,8 +558,9 @@ function load(seed){
     k.level=Math.min(MAXL,Math.max(1,k.level|0||1));k.best=Math.min(MAXL,Math.max(k.level,k.best|0||1));
   }
   f.board=Array.isArray(d.board)?d.board.filter(x=>MODE[x]).slice(0,BOARD):[];f.boards=d.boards|0;
-  if(d.days&&typeof d.days==='object')for(const[k,v]of Object.entries(d.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object')f.days[k]={n:v.n|0,f:v.f|0};
+  if(d.days&&typeof d.days==='object')for(const[k,v]of Object.entries(d.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object')f.days[k]={n:v.n|0,f:v.f|0,r:v.r|0,x:v.x|0};
   if(Array.isArray(d.review))f.review=d.review.filter(r=>r&&MODE[r.id]).slice(0,3).map(r=>({id:r.id,level:Math.min(MAXL,Math.max(1,r.level|0||1)),kind:String(r.kind||'')}));
+  if(d.seen&&typeof d.seen==='object')for(const k of Object.keys(d.seen).slice(0,200))if(d.seen[k])f.seen[k]=1;
   return f;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -542,9 +571,20 @@ const ring=(n,r1,r2,rot)=>Array.from({length:n},(_,i)=>{const a=rot+i*2*Math.PI/
 const SHAPE_SVG={circle:'<circle cx="50" cy="50" r="42"/>',square:'<rect x="11" y="11" width="78" height="78" rx="9"/>',
   triangle:'<polygon points="50,9 93,86 7,86"/>',diamond:'<polygon points="50,5 92,50 50,95 8,50"/>',
   star:'<polygon points="'+ring(10,46,20,-Math.PI/2)+'"/>',hex:'<polygon points="'+ring(6,45,45,0)+'"/>'};
+const wheels=list=>'<g fill="#26333A" stroke="none">'+list.map(([x,y,r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>').join('')+'</g><g fill="#C5D6D2" stroke="none">'+list.map(([x,y,r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r*.36).toFixed(1)+'"/>').join('')+'</g>';
+const GLASS=' fill="#F8FCFB" stroke="none"';
+const VEHICLE_SVG={
+  circle:'<path d="M8 64Q8 52 22 50L33 33Q36 29 42 29H61Q67 29 71 34L82 50Q92 52 92 62V66Q92 70 88 70H12Q8 70 8 66Z"/><path d="M38 35H48V48H31ZM54 35H62L71 48H54Z"'+GLASS+'/>'+wheels([[29,71,11],[71,71,11]]),
+  square:'<rect x="6" y="24" width="88" height="46" rx="9"/><g'+GLASS+'><rect x="14" y="32" width="14" height="14" rx="2"/><rect x="33" y="32" width="14" height="14" rx="2"/><rect x="52" y="32" width="14" height="14" rx="2"/><rect x="71" y="32" width="15" height="14" rx="2"/></g>'+wheels([[27,72,10],[73,72,10]]),
+  triangle:'<path d="M54 12L88 56H54Z"/><path d="M46 22V56H20Z"/><path d="M6 62H94L80 84H20Z"/><path d="M50 10V62" fill="none"/>',
+  star:'<path d="M10 44L6 22H20L32 44Z"/><path d="M6 52Q6 44 18 44H70Q92 46 95 54Q92 62 70 62H18Q6 60 6 52Z"/><path d="M40 56L26 84H40L64 56Z"/><g'+GLASS+'><circle cx="50" cy="51" r="3.5"/><circle cx="62" cy="51" r="3.5"/><circle cx="74" cy="51" r="3.5"/></g>',
+  diamond:'<rect x="6" y="24" width="52" height="44" rx="4"/><path d="M62 38H78L94 54V68H62Z"/><path d="M67 43H76L86 54H67Z"'+GLASS+'/>'+wheels([[22,72,9],[78,72,9]]),
+  hex:'<rect x="64" y="20" width="12" height="20" rx="2"/><rect x="30" y="36" width="60" height="32" rx="8"/><rect x="8" y="20" width="30" height="48" rx="4"/><rect x="14" y="27" width="16" height="14" rx="2"'+GLASS+'/>'+wheels([[23,72,10],[50,73,8],[74,73,8]])};
+const GREY=['#9DB0AD','#48625F'];
 function tokenSVG(t){
-  const [f,s]=HEX[t.color],k={s:.5,m:.74,l:1}[t.size];
-  return'<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50) scale('+k+') translate(-50 -50)" fill="'+f+'" stroke="'+s+'" stroke-width="5" stroke-linejoin="round">'+SHAPE_SVG[t.shape]+'</g></svg>';
+  const [f,s]=t.color==='grey'?GREY:HEX[t.color],k={s:.5,m:.74,l:1}[t.size];
+  const art=(S&&S.settings.theme==='shapes'?SHAPE_SVG:VEHICLE_SVG)[t.shape];
+  return'<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50) scale('+k+') translate(-50 -50)" fill="'+f+'" stroke="'+s+'" stroke-width="5" stroke-linejoin="round">'+art+'</g></svg>';
 }
 function paintCell(e,c){e.className='cell n'+c.length;e.innerHTML=c.map(tokenSVG).join('');e.setAttribute('aria-label',describe(c));}
 function cellEl(c,tag){const e=document.createElement(tag||'span');paintCell(e,c);if(tag!=='button')e.setAttribute('role','img');return e;}
@@ -616,23 +656,35 @@ function drawBoard(host){
   for(let i=0;i<BOARD;i++){const m=S.board[i];host.append(el('span','h'+(m?' peg c-'+MODE[m].color:'')));}
   host.setAttribute('aria-label','Peg board with '+S.board.length+' of '+BOARD+' pegs');
 }
+function roundsLeft(){
+  const lim=S.settings.dayRounds|0;if(!lim)return Infinity;
+  const d=S.days[today()]||{};return lim+(d.x|0)-(d.r|0);
+}
 function updateHome(){
   drawBoard($('board'));
   const total=S.boards*BOARD+S.board.length;
   $('boardCap').textContent='Your peg board: '+total+(total===1?' peg':' pegs')+(S.boards?' ('+S.boards+' full '+(S.boards===1?'board':'boards')+')':'');
   document.querySelectorAll('[data-mode]').forEach(b=>{b.hidden=!S.skills[b.dataset.mode].on;});
+  // A fixed number of rounds a day gives the session a predictable end.
+  const left=roundsLeft(),rest=left<=0,td=$('today');
+  $('btnPlay').hidden=rest;$('tiles').hidden=rest;$('rest').hidden=!rest;
+  td.hidden=rest||left===Infinity;td.textContent='';
+  if(!td.hidden){td.append('Rounds left today:');for(let i=0;i<left;i++)td.append(el('span','peg c-yellow'));td.setAttribute('aria-label',left+' rounds left today');}
 }
 function applySettings(){
   document.documentElement.classList.toggle('still',!S.settings.motion);
+  setTheme(S.settings.theme==='shapes'?'shapes':'vehicles');
   $('btnSpeak').hidden=!canSpeak();
 }
 
 /* ---------- a round ---------- */
 const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
 function startRound(modeId){
-  const on=MODES.filter(m=>S.skills[m.id].on);if(!on.length)return;
+  const on=MODES.filter(m=>S.skills[m.id].on);if(!on.length||roundsLeft()<=0)return;
   const list=modeId?[MODE[modeId]]:on,queue=[];
   for(let i=0;i<S.settings.roundLen;i++)queue.push({id:list[i%list.length].id});
+  // Each round opens one level easier, so it starts with a win.
+  const lv0=S.skills[queue[0].id].level;if(lv0>1)queue[0].level=lv0-1;
   // Puzzle types that needed help last time come back early in this round.
   const due=S.review.filter(r=>MODE[r.id]&&S.skills[r.id].on&&(!modeId||r.id===modeId)).slice(0,2);
   due.forEach((r,k)=>{const j=1+2*k;if(j<queue.length)queue[j]={id:r.id,level:r.level,kind:r.kind,retry:true};});
@@ -652,15 +704,23 @@ function nextPuzzle(){
   if(it.kind)for(let g=0;g<40&&p.kind!==it.kind;g++)p=MODE[it.id].gen(lvl,S.settings.nOpt);
   R.p=p;R.level=lvl;R.partner=!!S.settings.turns&&R.n%2===1;R.n++;
   R.wrong=0;R.checks=0;R.hints=0;R.done=false;R.btns=[];
+  // The first time a kind of puzzle appears, it is shown solved, so the first meeting is a success.
+  R.demo=!!S.settings.demo&&!R.partner&&CHOICE.has(p.mode)&&!S.seen[it.id+':'+p.kind];
   drawRound();render();
   if(S.settings.autoRead)say((S.settings.turns?$('turn').textContent+'. ':'')+$('prompt').textContent);
 }
 function finishRound(){
-  $('doneMsg').textContent='You won '+R.won+(R.won===1?' peg.':' pegs.');
-  drawBoard($('board2'));show('done');$('doneTitle').focus({preventScroll:true});celebrate(null,'shower');
+  const d=today(),day=S.days[d]||(S.days[d]={n:0,f:0,r:0,x:0});day.r=(day.r|0)+1;save();
+  const left=roundsLeft();
+  $('doneMsg').textContent='You won '+R.won+(R.won===1?' peg.':' pegs.')+(left<=0?' That is all for today. See you tomorrow!':'');
+  $('btnAgain').hidden=left<=0;
+  drawBoard($('board2'));show('done');$('doneTitle').focus({preventScroll:true});
+  if(S.settings.celebrate==='burst')celebrate(null,'shower');
 }
+const CHOICE=new Set(['next','odd','grid','same','sort','switch']);
 function setStatus(t,cheer){const s=$('status');s.textContent=t;s.classList.toggle('cheer',!!cheer);}
-const RULE_NAME={color:'Colour',shape:'Shape',count:'Number'};
+const ruleName=r=>r==='color'?'Colour':r==='count'?'Number':cap(W);
+const cueIcon=r=>r==='shape'?'<span class="mini">'+SHAPES.slice(0,3).map(sh=>tokenSVG({shape:sh,color:'grey',size:'l'})).join('')+'</span>':CUE_ICON[r];
 const CUE_ICON={
   color:'<svg viewBox="0 0 62 24" aria-hidden="true"><path d="M5 19l9-14" stroke="#E0513F" stroke-width="7" stroke-linecap="round"/><path d="M26 19l9-14" stroke="#3478E5" stroke-width="7" stroke-linecap="round"/><path d="M47 19l9-14" stroke="#F4BE1A" stroke-width="7" stroke-linecap="round"/></svg>',
   shape:'<svg viewBox="0 0 62 24" aria-hidden="true"><g fill="none" stroke="#17302F" stroke-width="2.6" stroke-linejoin="round"><circle cx="10" cy="12" r="8"/><rect x="23" y="4" width="16" height="16"/><path d="M53 4l8 16H45z"/></g></svg>',
@@ -672,7 +732,7 @@ function promptFor(p){
     case'grid':return'What goes in the empty space?';
     case'same':return'Do the same change. What goes here?';
     case'sort':return'Which box does it go in?';
-    case'switch':return RULE_NAME[p.rule]+' game. Which box?';
+    case'switch':return ruleName(p.rule)+' game. Which box?';
     case'memory':return'Look carefully. Then tap Hide.';
     default:return p.kind==='copy'?'Make the same picture.':'Make the mirror picture.';
   }
@@ -680,7 +740,7 @@ function promptFor(p){
 function render(){
   const p=R.p,stage=$('stage'),ch=$('choices');
   stage.textContent='';ch.textContent='';stage.className='stage '+p.mode;stage.dataset.mode=p.mode;ch.className='choices';
-  $('prompt').textContent=promptFor(p);setStatus('');$('why').textContent='';
+  $('prompt').textContent=promptFor(p);setStatus('');$('why').textContent='';$('ask').hidden=true;
   const t=$('turn');t.hidden=!S.settings.turns;t.textContent=R.partner?"Partner's turn":'Your turn';t.classList.toggle('partner',R.partner);
   const nb=$('btnNext');nb.hidden=true;nb.textContent=R.i===R.queue.length-1?'Finish':'Next';
   if(p.mode==='next'){
@@ -694,7 +754,7 @@ function render(){
     const g=el('div','items');g.dataset.n=p.options.length;stage.append(g);opts(p.options,g);
   }else if(p.mode==='sort'||p.mode==='switch'){
     stage.className='stage sort';
-    if(p.mode==='switch'){const cue=el('div','cue');cue.innerHTML=CUE_ICON[p.rule];const b=el('b');b.textContent=RULE_NAME[p.rule]+' game';cue.append(b);stage.append(cue);}
+    if(p.mode==='switch'){const cue=el('div','cue');cue.innerHTML=cueIcon(p.rule);const b=el('b');b.textContent=ruleName(p.rule)+' game';cue.append(b);stage.append(cue);}
     const it=cellEl(p.item);it.classList.add('loose');it.id='loose';
     const row=el('div','boxes'+(p.mode==='switch'?' one':''));row.dataset.n=p.boxes.length;
     p.boxes.forEach((b,i)=>{
@@ -704,6 +764,7 @@ function render(){
     stage.append(it,row);
   }else if(p.mode==='memory')renderMemory(p,stage,ch);
   else renderMirror(p,stage,ch);
+  if(R.demo){R.btns[p.answer].classList.add('hint');setStatus('A new kind of puzzle. Tap the glowing one.');$('why').textContent=p.why||'';}
 }
 function opts(list,host){
   if(host.id==='choices')host.style.setProperty('--n',list.length);
@@ -714,7 +775,7 @@ function choose(i,btn){
   if(i!==p.answer){
     // First miss: point at where to look. Second miss: show the answer.
     R.wrong++;btn.disabled=true;btn.classList.add('tried');
-    const clue=R.wrong===1&&p.clue?p.clue:'Try another.';setStatus('Not that one. '+clue);
+    setStatus(R.wrong===1?'Good try. '+(p.clue||'Look again.'):'Look at the glowing one.');
     if(S.settings.autoRead&&R.wrong===1&&p.clue)say(p.clue);
     if(R.wrong>=2)R.btns[p.answer].classList.add('hint');
     return;
@@ -734,10 +795,11 @@ function showWhy(p){
 }
 function win(first,struggled,anchor){
   R.done=true;
-  const it=R.queue[R.i],id=it.id,sk=S.skills[id],p=R.p;
-  if(!R.partner){
+  const it=R.queue[R.i],id=it.id,sk=S.skills[id],p=R.p,demo=R.demo;
+  if(demo)S.seen[id+':'+p.kind]=1;
+  if(!R.partner&&!demo){
     sk.solved++;if(first)sk.first++;
-    const d=today(),day=S.days[d]||(S.days[d]={n:0,f:0});day.n++;if(first)day.f++;
+    const d=today(),day=S.days[d]||(S.days[d]={n:0,f:0,r:0,x:0});day.n++;if(first)day.f++;
     const keys=Object.keys(S.days).sort();while(keys.length>60)delete S.days[keys.shift()];
     if(struggled&&!it.retry){
       // Bring this type of puzzle back after one other puzzle, or early in the next round.
@@ -751,8 +813,10 @@ function win(first,struggled,anchor){
   }
   if(S.board.length>=BOARD){S.board=[];S.boards++;}
   S.board.push(id);R.won++;R.i++;save();drawRound();chime();
-  const msg=first?pick(PRAISE):'Yes! That fits.';
-  setStatus(msg,true);showWhy(p);celebrate(anchor,first?'burst':'small');
+  const msg=demo?'Now you know this kind.':first?pick(PRAISE):'Yes! That fits.';
+  setStatus(msg,true);showWhy(p);
+  if(S.settings.celebrate==='burst')celebrate(anchor,first?'burst':'small');
+  $('ask').hidden=!(S.settings.talk&&!demo&&!R.partner&&p.why&&R.won%3===0);
   if(S.settings.autoRead)say(msg+' '+(p.why||''));
   const nb=$('btnNext');nb.hidden=false;nb.focus({preventScroll:true});
   if(nb.scrollIntoView)nb.scrollIntoView({block:'nearest'});
@@ -837,7 +901,7 @@ function checkBoard(){
     if(v&&R.grid[r][c]!==v)missing.push([r,c]);
   }));
   R.checks++;
-  setStatus(wrong?'Some pegs came out. Look again.':'Not finished yet. Add more pegs.');
+  setStatus(wrong?'Nearly. Some pegs moved out. Look again.':'Nearly. It needs more pegs.');
   if(R.checks>=2&&missing.length){const[r,c]=missing[0];paintHole(r,c,'hint');}
 }
 function helpBoard(){
@@ -857,7 +921,8 @@ function summary(){
 }
 function fillGrown(){
   const st=S.settings;
-  $('setSound').checked=st.sound;$('setRead').checked=st.autoRead;$('setMotion').checked=st.motion;$('setAuto').checked=st.auto;$('setTurns').checked=st.turns;
+  $('setSound').checked=st.sound;$('setRead').checked=st.autoRead;$('setMotion').checked=st.motion;$('setAuto').checked=st.auto;$('setTurns').checked=st.turns;$('setDemo').checked=st.demo;$('setTalk').checked=st.talk;
+  $('setTheme').value=st.theme==='shapes'?'shapes':'vehicles';$('setCeleb').value=st.celebrate==='burst'?'burst':'calm';$('setDay').value=String(st.dayRounds|0);$('moreMsg').textContent='';
   $('setLen').value=String(st.roundLen);$('setOpt').value=String(st.nOpt);
   const tb=$('skillTable').tBodies[0];tb.textContent='';
   for(const m of MODES){
@@ -868,7 +933,7 @@ function fillGrown(){
     const lv=el('select');lv.id='lvl-'+m.id;lv.setAttribute('aria-label',m.name+' level');
     for(let i=1;i<=MAXL;i++){const o=el('option');o.textContent=String(i);lv.append(o);}
     lv.value=String(k.level);lv.onchange=()=>{k.level=+lv.value;k.best=Math.max(k.best||1,k.level);k.up=k.down=0;save();$('sumText').value=summary();};
-    const cells=[name,on,lv,String(k.solved),pct(k.first,k.solved)];
+    const cells=[name,on,lv,String(k.solved),pct(k.first,k.solved)];// first-try rate leaves out worked examples and partner turns
     cells.forEach((x,i)=>{if(i===0){tr.append(x);return;}const td=el('td');if(typeof x==='string')td.textContent=x;else td.append(x);tr.append(td);});
     tb.append(tr);
   }
@@ -903,7 +968,9 @@ function wire(){
   $('btnClose').onclick=closeGrown;
   $('grown').addEventListener('keydown',e=>{if(e.key==='Escape')closeGrown();});
   bindSetting('setSound','sound',t=>t.checked);bindSetting('setRead','autoRead',t=>t.checked);
-  bindSetting('setMotion','motion',t=>t.checked);bindSetting('setAuto','auto',t=>t.checked);bindSetting('setTurns','turns',t=>t.checked);
+  bindSetting('setMotion','motion',t=>t.checked);bindSetting('setAuto','auto',t=>t.checked);bindSetting('setTurns','turns',t=>t.checked);bindSetting('setDemo','demo',t=>t.checked);bindSetting('setTalk','talk',t=>t.checked);
+  bindSetting('setTheme','theme',t=>t.value);bindSetting('setCeleb','celebrate',t=>t.value);bindSetting('setDay','dayRounds',t=>+t.value);
+  $('btnMore').onclick=()=>{const d=today(),day=S.days[d]||(S.days[d]={n:0,f:0,r:0,x:0});day.x=(day.x|0)+1;save();const l=roundsLeft();$('moreMsg').textContent=l===Infinity?'There is no limit set.':'Rounds left today: '+Math.max(0,l)+'.';};
   bindSetting('setLen','roundLen',t=>+t.value);bindSetting('setOpt','nOpt',t=>+t.value);
   $('btnCopy').onclick=()=>{
     const t=$('sumText');t.value=summary();
